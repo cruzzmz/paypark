@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ParkGrid MY — Auto-Tagging GPS Parking & App Launcher</title>
+  <title>ParkGrid MY — Live Municipal Parking & App Launcher</title>
   
   <!-- PWA Meta Tags -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -101,8 +101,9 @@
     <!-- Top App Bar -->
     <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
       <div class="flex items-center gap-gutter-sm">
-        <div class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shadow-xs">
-          <span class="material-symbols-outlined text-base">local_parking</span>
+        <!-- Municipal Council Logo Thumbnail -->
+        <div class="w-9 h-9 rounded-full bg-white dark:bg-dark-surface-container flex items-center justify-center p-1 border border-light-outline-variant/40 dark:border-dark-outline-variant/40 shadow-xs overflow-hidden shrink-0">
+          <img id="header-council-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png" alt="Council Logo" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%234E5E8B\'%3E%3Cpath d=\'M12 2L2 7v2h20V7L12 2zm0 18l7-4V9H5v7l7 4z\'/%3E%3C/svg%3E';" />
         </div>
         <div>
           <span class="font-headline text-base font-bold text-light-on-surface dark:text-dark-on-surface tracking-tight block leading-tight">ParkGrid <span class="text-light-primary dark:text-dark-primary font-mono text-xs">MY</span></span>
@@ -130,7 +131,7 @@
     <!-- Main Content Area -->
     <main class="flex-1 flex flex-col gap-gutter-md px-gutter-lg pb-24 pt-gutter-md">
 
-      <!-- M3 3-Way Segmented Switcher: Street vs Mall vs My Spot -->
+      <!-- M3 3-Way Segmented Switcher -->
       <section aria-label="Parking rate mode">
         <div role="tablist" class="grid grid-cols-3 border border-light-outline/40 dark:border-dark-outline/40 rounded-full overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-0.5 shadow-xs">
           <button role="tab" id="tab-street" aria-selected="true" onclick="selectRateTab('street')" class="rate-tab py-1.5 px-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container transition font-label text-[11px] font-semibold flex items-center justify-center gap-1">
@@ -155,16 +156,20 @@
         <span id="accuracy-pill" class="text-[10px] px-1.5 py-0.2 rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-primary dark:text-dark-primary font-bold">±12m</span>
       </div>
 
-      <!-- Hero Telemetry Ring Card -->
+      <!-- Hero Telemetry Ring Card with Official Emblem -->
       <section class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl p-gutter-lg flex flex-col items-center gap-gutter-md border border-light-outline-variant/30 dark:border-dark-outline-variant/30 shadow-sm relative overflow-hidden">
         
         <div class="w-full flex items-start justify-between gap-gutter-sm">
-          <div class="min-w-0 flex-1">
-            <span id="clock-mode-label" class="font-label text-[11px] text-light-primary dark:text-dark-primary block uppercase tracking-wider font-semibold">COUNCIL JURISDICTION · STREET</span>
-            <h1 id="session-title" class="font-display text-xl font-bold text-light-on-surface dark:text-dark-on-surface mt-0.5 truncate">
-              DBKL - Zone A
-            </h1>
-            <p id="session-subtitle" class="font-body text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">KL City Centre • Triangulated</p>
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <!-- Large Official Council Logo Display -->
+            <img id="hero-council-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png" alt="Logo" class="w-11 h-11 object-contain p-1 rounded-xl bg-white shadow-xs shrink-0" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%234E5E8B\'%3E%3Cpath d=\'M12 2L2 7v2h20V7L12 2zm0 18l7-4V9H5v7l7 4z\'/%3E%3C/svg%3E';" />
+            <div class="min-w-0 flex-1">
+              <span id="clock-mode-label" class="font-label text-[11px] text-light-primary dark:text-dark-primary block uppercase tracking-wider font-semibold">COUNCIL JURISDICTION · STREET</span>
+              <h1 id="session-title" class="font-display text-xl font-bold text-light-on-surface dark:text-dark-on-surface truncate">
+                DBKL - Zone A
+              </h1>
+              <p id="session-subtitle" class="font-body text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">KL City Centre • Triangulated</p>
+            </div>
           </div>
           <span id="session-tag" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-[10px] font-semibold shrink-0">
             2H HOT ZONE
@@ -207,7 +212,7 @@
         </div>
       </section>
 
-      <!-- Alert Banner / Feedback -->
+      <!-- Alert Banner / Live Feedback -->
       <div id="alert-banner" class="bg-warning-container text-on-warning-container rounded-xl px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm shadow-xs transition-all">
         <div class="flex items-center gap-gutter-sm min-w-0">
           <span id="alert-icon" class="material-symbols-outlined text-lg shrink-0">touch_app</span>
@@ -417,31 +422,81 @@
 
   <script>
     // =========================================================================
-    // 1. MALAYSIAN PARKING APPS REGISTRY
+    // 1. MALAYSIAN PARKING APPS REGISTRY (ANDROID PACKAGES & APPLE APP STORE)
     // =========================================================================
     const PARKING_APPS = {
-      tng: { name: "Touch 'n Go eWallet", package: "my.com.tngdigital.ewallet" },
-      flexiparking: { name: "Flexi Parking", package: "my.com.lits.flexiparking2" },
-      smartselangor: { name: "Smart Selangor Parking", package: "my.com.lits.smartselangorparking" },
-      setel: { name: "Setel", package: "com.setel.mobile" },
-      jomparking: { name: "JomParking", package: "com.appcable.jomparking.app" },
-      psp: { name: "Penang Smart Parking", package: "com.psp.psppark" },
-      parkmax: { name: "Parkmax @ JOHOR", package: "my.com.southmax.parkmax" },
-      parkatperak: { name: "Park@Perak", package: "my.gov.onegovappstore.parkatperak" },
-      melaka: { name: "MELAKA SMART PARKING", package: "my.com.aimforce.smartparking.melaka" },
-      pahanggo: { name: "PahangGo", package: "com.pahanggo" },
-      snatchp: { name: "Snatch-P", package: "com.snatchpark.snatchpark" },
-      sabah: { name: "Sabah Smart Parking", package: "my.com.sabahsmartparking.sabahsmartparking" },
-      borneokch: { name: "BorneoParkKCH", package: "my.com.codesquad.borneoparkkch" },
-      borneobtu: { name: "BorneoParkBTU", package: "my.com.codesquad.borneoparkbtu" }
+      tng: {
+        name: "Touch 'n Go eWallet",
+        package: "my.com.tngdigital.ewallet",
+        iosScheme: "tngdigital://",
+        iosStore: "https://apps.apple.com/my/app/touch-n-go-ewallet/id1344696702"
+      },
+      flexiparking: {
+        name: "Flexi Parking",
+        package: "my.com.lits.flexiparking2",
+        iosScheme: "flexiparking://",
+        iosStore: "https://apps.apple.com/my/app/flexi-parking/id1063688176"
+      },
+      smartselangor: {
+        name: "Smart Selangor Parking",
+        package: "my.com.lits.smartselangorparking",
+        iosScheme: "smartselangor://",
+        iosStore: "https://apps.apple.com/my/app/smart-selangor-parking/id1394541999"
+      },
+      setel: {
+        name: "Setel",
+        package: "com.setel.mobile",
+        iosScheme: "setel://",
+        iosStore: "https://apps.apple.com/my/app/setel-fuel-pay-earn/id1405908480"
+      },
+      jomparking: {
+        name: "JomParking",
+        package: "com.appcable.jomparking.app",
+        iosScheme: "jomparking://",
+        iosStore: "https://apps.apple.com/my/app/jomparking/id1037755279"
+      },
+      psp: {
+        name: "Penang Smart Parking",
+        package: "com.psp.psppark",
+        iosScheme: "psp://",
+        iosStore: "https://apps.apple.com/my/app/penang-smart-parking/id1475739347"
+      },
+      parkmax: {
+        name: "Parkmax @ JOHOR",
+        package: "my.com.southmax.parkmax",
+        iosScheme: "parkmax://",
+        iosStore: "https://apps.apple.com/my/app/parkmax-johor/id6473676742"
+      },
+      parkatperak: {
+        name: "Park@Perak",
+        package: "my.gov.onegovappstore.parkatperak",
+        iosScheme: "parkatperak://",
+        iosStore: "https://apps.apple.com/my/app/park-perak/id1453265545"
+      },
+      melaka: {
+        name: "MELAKA SMART PARKING",
+        package: "my.com.aimforce.smartparking.melaka",
+        iosScheme: "melakasmartparking://",
+        iosStore: "https://apps.apple.com/my/app/melaka-smart-parking/id6446881260"
+      },
+      pahanggo: {
+        name: "PahangGo",
+        package: "com.pahanggo",
+        iosScheme: "pahanggo://",
+        iosStore: "https://apps.apple.com/my/app/pahanggo/id1460113886"
+      }
     };
 
-    // All 18 Councils
+    // =========================================================================
+    // 2. MUNICIPAL DATABASE WITH OFFICIAL COUNCIL LOGOS
+    // =========================================================================
     const municipalData = [
       {
         code: "DBKL - Zone A", council: "Dewan Bandaraya Kuala Lumpur", area: "KL City Centre",
         normalRate: "RM1.50 (1st hr), RM2.50 (sub)", twoHourZone: "RM4.00 max", fullDay: "RM26.50",
-        hoursText: "Mon-Sat: 7:30 AM - 6:00 PM (Free Sun & PH)", primaryApp: PARKING_APPS.flexiparking,
+        hoursText: "Mon-Sat: 7:30 AM - 6:00 PM (Free Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png",
+        primaryApp: PARKING_APPS.flexiparking,
         apps: [PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
         center: [3.1488, 101.7133], bbox: [3.115, 101.660, 3.180, 101.745],
         calcFee: (m) => m <= 60 ? 1.50 : (m <= 120 ? 4.00 : 4.00 + Math.ceil((m - 120)/60) * 2.50)
@@ -449,7 +504,9 @@
       {
         code: "DBKL - Zone B", council: "Dewan Bandaraya Kuala Lumpur", area: "KL Suburbs",
         normalRate: "RM1.00 / hour", twoHourZone: "RM2.00 max", fullDay: "RM11.00",
-        hoursText: "Mon-Sat: 7:30 AM - 6:00 PM (Free Sun & PH)", primaryApp: PARKING_APPS.flexiparking,
+        hoursText: "Mon-Sat: 7:30 AM - 6:00 PM (Free Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png",
+        primaryApp: PARKING_APPS.flexiparking,
         apps: [PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
         center: [3.1950, 101.7100], bbox: [3.080, 101.630, 3.230, 101.765],
         calcFee: (m) => Math.ceil(m / 60) * 1.00
@@ -457,7 +514,9 @@
       {
         code: "DBKL - Zone C", council: "Dewan Bandaraya Kuala Lumpur", area: "KL Outer Areas",
         normalRate: "RM0.80 / hour", twoHourZone: "RM1.60 max", fullDay: "RM8.80",
-        hoursText: "Mon-Sat: 7:30 AM - 6:00 PM (Free Sun & PH)", primaryApp: PARKING_APPS.flexiparking,
+        hoursText: "Mon-Sat: 7:30 AM - 6:00 PM (Free Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png",
+        primaryApp: PARKING_APPS.flexiparking,
         apps: [PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
         center: [3.0750, 101.7150], bbox: [3.040, 101.620, 3.250, 101.770],
         calcFee: (m) => Math.ceil(m / 60) * 0.80
@@ -465,7 +524,9 @@
       {
         code: "MBPJ", council: "Majlis Bandaraya Petaling Jaya", area: "Petaling Jaya",
         normalRate: "RM0.60 / hour", twoHourZone: "RM0.60 / 30 min (max RM2.40)", fullDay: "RM5.00",
-        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Petaling_Jaya_Emblem.svg/300px-Petaling_Jaya_Emblem.svg.png",
+        primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
         center: [3.1073, 101.6067], bbox: [3.070, 101.570, 3.190, 101.665],
         calcFee: (m) => Math.ceil(m / 60) * 0.60
@@ -473,7 +534,9 @@
       {
         code: "MBSJ", council: "Majlis Bandaraya Subang Jaya", area: "Subang Jaya, USJ, Puchong",
         normalRate: "RM0.53 / hour (incl. SST)", twoHourZone: "RM0.53 / 30 min (max RM2.12)", fullDay: "RM4.24",
-        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Subang_Jaya_Municipal_Council.JPG/300px-Subang_Jaya_Municipal_Council.JPG",
+        primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
         center: [3.0538, 101.5898], bbox: [2.970, 101.530, 3.090, 101.720],
         calcFee: (m) => Math.ceil(m / 60) * 0.53
@@ -481,7 +544,9 @@
       {
         code: "MBSA", council: "Majlis Bandaraya Shah Alam", area: "Shah Alam",
         normalRate: "RM0.64 / hour (incl. SST)", twoHourZone: "RM1.27 / hour (max RM2.54)", fullDay: "RM5.76",
-        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Shah_Alam_Emblem.svg/300px-Shah_Alam_Emblem.svg.png",
+        primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
         center: [3.0738, 101.5183], bbox: [2.960, 101.440, 3.190, 101.570],
         calcFee: (m) => Math.ceil(m / 60) * 0.64
@@ -489,7 +554,9 @@
       {
         code: "MPS", council: "Majlis Perbandaran Selayang", area: "Selayang, Gombak, Rawang",
         normalRate: "RM0.53 / hour", twoHourZone: "RM0.53 / 30 min (max RM2.12)", fullDay: "RM5.83",
-        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Coat_of_arms_of_Selangor.svg/300px-Coat_of_arms_of_Selangor.svg.png",
+        primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
         center: [3.2435, 101.6465], bbox: [3.210, 101.480, 3.420, 101.770],
         calcFee: (m) => Math.ceil(m / 60) * 0.53
@@ -497,7 +564,9 @@
       {
         code: "MPAJ", council: "Majlis Perbandaran Ampang Jaya", area: "Ampang Jaya, Pandan",
         normalRate: "RM0.50 / hour", twoHourZone: "RM0.50 / 30 min (max RM2.00)", fullDay: "RM5.50 (Mon-Fri), RM2.50 (Sat)",
-        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM; Sat: 8:00 AM - 1:00 PM", primaryApp: PARKING_APPS.smartselangor,
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM; Sat: 8:00 AM - 1:00 PM",
+        logo: "https://upload.wikimedia.org/wikipedia/en/9/9a/Ampangjayacouncillogo.png",
+        primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
         center: [3.1500, 101.7600], bbox: [3.100, 101.740, 3.240, 101.830],
         calcFee: (m) => Math.ceil(m / 60) * 0.50
@@ -505,7 +574,9 @@
       {
         code: "MPKj", council: "Majlis Perbandaran Kajang", area: "Kajang, Cheras, Bangi",
         normalRate: "RM0.50 / hour", twoHourZone: "RM0.50 / 30 min (max RM2.00)", fullDay: "RM5.50",
-        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Coat_of_arms_of_Selangor.svg/300px-Coat_of_arms_of_Selangor.svg.png",
+        primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
         center: [2.9935, 101.7896], bbox: [2.860, 101.710, 3.100, 101.930],
         calcFee: (m) => Math.ceil(m / 60) * 0.50
@@ -513,7 +584,9 @@
       {
         code: "MBDK", council: "Majlis Bandaraya Diraja Klang", area: "Klang",
         normalRate: "RM0.50 / hour", twoHourZone: "RM0.50 / 30 min (max RM2.00)", fullDay: "RM3.90",
-        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo-mbrk-new.png",
+        primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
         center: [3.0449, 101.4456], bbox: [2.950, 101.300, 3.130, 101.490],
         calcFee: (m) => Math.ceil(m / 60) * 0.50
@@ -521,47 +594,19 @@
       {
         code: "MPSp", council: "Majlis Perbandaran Sepang", area: "Sepang, Cyberjaya",
         normalRate: "RM0.50 / hour", twoHourZone: "Standard bays only", fullDay: "RM4.00",
-        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Coat_of_arms_of_Selangor.svg/300px-Coat_of_arms_of_Selangor.svg.png",
+        primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
         center: [2.9213, 101.6559], bbox: [2.620, 101.550, 2.970, 101.760],
         calcFee: (m) => Math.ceil(m / 60) * 0.50
       },
       {
-        code: "MPKL", council: "Majlis Perbandaran Kuala Langat", area: "Kuala Langat, Banting",
-        normalRate: "RM0.40 / hour", twoHourZone: "Standard bays only", fullDay: "RM3.60",
-        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
-        apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
-        center: [2.8139, 101.4988], bbox: [2.700, 101.350, 2.960, 101.620],
-        calcFee: (m) => Math.ceil(m / 60) * 0.40
-      },
-      {
-        code: "MPKS", council: "Majlis Perbandaran Kuala Selangor", area: "Kuala Selangor",
-        normalRate: "RM0.53 / hour (incl. SST)", twoHourZone: "Standard bays only", fullDay: "RM4.77",
-        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
-        apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
-        center: [3.3400, 101.2500], bbox: [3.180, 101.120, 3.480, 101.520],
-        calcFee: (m) => Math.ceil(m / 60) * 0.53
-      },
-      {
-        code: "MPHS", council: "Majlis Perbandaran Hulu Selangor", area: "Hulu Selangor",
-        normalRate: "RM0.50 / hour", twoHourZone: "Standard bays only", fullDay: "RM5.00",
-        hoursText: "Mon-Fri: 8:00 AM - 6:00 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
-        apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
-        center: [3.5600, 101.6500], bbox: [3.350, 101.380, 3.790, 101.820],
-        calcFee: (m) => Math.ceil(m / 60) * 0.50
-      },
-      {
-        code: "MDSB", council: "Majlis Daerah Sabak Bernam", area: "Sabak Bernam",
-        normalRate: "Free", twoHourZone: "None", fullDay: "Free",
-        hoursText: "No paid street parking zones", primaryApp: PARKING_APPS.smartselangor,
-        apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng],
-        center: [3.7667, 100.9833], bbox: [3.480, 100.850, 3.890, 101.200],
-        calcFee: () => 0.00
-      },
-      {
         code: "MBPP", council: "Majlis Bandaraya Pulau Pinang", area: "Penang Island",
         normalRate: "RM1.20 / hour (RM0.60 / 30 min)", twoHourZone: "Standard bays only", fullDay: "RM9.00",
-        hoursText: "Mon-Sat: 8:00 AM - 6:00 PM (Free Sun & PH)", primaryApp: PARKING_APPS.psp,
+        hoursText: "Mon-Sat: 8:00 AM - 6:00 PM (Free Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Seal_of_George_Town.svg/300px-Seal_of_George_Town.svg.png",
+        primaryApp: PARKING_APPS.psp,
         apps: [PARKING_APPS.psp, PARKING_APPS.tng],
         center: [5.4141, 100.3288], bbox: [5.240, 100.160, 5.500, 100.360],
         calcFee: (m) => Math.ceil(m / 30) * 0.60
@@ -569,7 +614,9 @@
       {
         code: "MBSP", council: "Majlis Bandaraya Seberang Perai", area: "Seberang Perai",
         normalRate: "RM0.80 / hour (RM0.40 / 30 min)", twoHourZone: "Standard bays only", fullDay: "RM6.00",
-        hoursText: "Mon-Sat: 8:00 AM - 6:00 PM (Free Sun & PH)", primaryApp: PARKING_APPS.psp,
+        hoursText: "Mon-Sat: 8:00 AM - 6:00 PM (Free Sun & PH)",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Coat_of_arms_of_Penang.svg/300px-Coat_of_arms_of_Penang.svg.png",
+        primaryApp: PARKING_APPS.psp,
         apps: [PARKING_APPS.psp, PARKING_APPS.tng],
         center: [5.3630, 100.4468], bbox: [5.100, 100.340, 5.600, 100.560],
         calcFee: (m) => Math.ceil(m / 30) * 0.40
@@ -577,7 +624,9 @@
       {
         code: "MBJB", council: "Majlis Bandaraya Johor Bahru", area: "Johor Bahru",
         normalRate: "RM0.60 / hour (RM0.40 / 30 min)", twoHourZone: "Controlled lots: RM1.00 / hr", fullDay: "Subject to zone",
-        hoursText: "Daily: 8:00 AM - 6:00 PM", primaryApp: PARKING_APPS.parkmax,
+        hoursText: "Daily: 8:00 AM - 6:00 PM",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Crest_of_Johor_Bahru.svg/300px-Crest_of_Johor_Bahru.svg.png",
+        primaryApp: PARKING_APPS.parkmax,
         apps: [PARKING_APPS.parkmax, PARKING_APPS.tng],
         center: [1.4927, 103.7414], bbox: [1.420, 103.620, 1.600, 103.860],
         calcFee: (m) => Math.ceil(m / 30) * 0.40
@@ -589,24 +638,28 @@
       {
         name: "Pavilion Kuala Lumpur", category: "Shopping Mall", city: "Bukit Bintang, KL",
         lat: 3.1488, lng: 101.7133, gracePeriod: 15, dailyMax: 40.00,
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png",
         primaryApp: PARKING_APPS.tng, apps: [PARKING_APPS.tng, PARKING_APPS.setel],
         calcFee: (m) => m <= 15 ? 0 : Math.ceil(m / 60) * 4.00
       },
       {
         name: "Suria KLCC", category: "Shopping Mall", city: "KL City Centre",
         lat: 3.1579, lng: 101.7118, gracePeriod: 15, dailyMax: 60.00,
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png",
         primaryApp: PARKING_APPS.setel, apps: [PARKING_APPS.setel, PARKING_APPS.tng],
         calcFee: (m) => m <= 15 ? 0 : (m <= 60 ? 5.00 : 5.00 + Math.ceil((m - 60)/60) * 4.00)
       },
       {
         name: "Mid Valley Megamall", category: "Shopping Mall", city: "Mid Valley City, KL",
         lat: 3.1177, lng: 101.6778, gracePeriod: 15, dailyMax: 54.00,
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png",
         primaryApp: PARKING_APPS.tng, apps: [PARKING_APPS.tng, PARKING_APPS.setel],
         calcFee: (m) => m <= 15 ? 0 : (m <= 180 ? 3.00 : 3.00 + Math.ceil((m - 180)/60) * 2.50)
       },
       {
         name: "Sunway Pyramid", category: "Shopping Mall", city: "Subang Jaya, Selangor",
         lat: 3.0733, lng: 101.6078, gracePeriod: 10, dailyMax: 15.00,
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Subang_Jaya_Municipal_Council.JPG/300px-Subang_Jaya_Municipal_Council.JPG",
         primaryApp: PARKING_APPS.tng, apps: [PARKING_APPS.tng, PARKING_APPS.smartselangor],
         calcFee: (m) => m <= 10 ? 0 : (m <= 120 ? 2.00 : 2.00 + Math.ceil((m - 120)/60) * 1.00)
       }
@@ -615,7 +668,7 @@
     // =========================================================================
     // 3. STATE MANAGEMENT
     // =========================================================================
-    let currentMode = 'street'; // 'street' | 'mall' | 'spot'
+    let currentMode = 'street';
     let userLat = 3.1488;
     let userLng = 101.7133;
     let currentMuni = municipalData[0];
@@ -624,7 +677,6 @@
     let selectedDurationMins = 120;
     let isLaunching = false;
 
-    // Load persistent car spot
     let savedSpot = null;
     try {
       savedSpot = JSON.parse(localStorage.getItem('parkgrid_saved_spot'));
@@ -639,7 +691,7 @@
     }
 
     // =========================================================================
-    // 4. AUTOMATIC CAR TAGGING & WALKING NAVIGATION ENGINE
+    // 4. AUTOMATIC SPOT TAGGING & WALKING NAV
     // =========================================================================
     function autoTagParkingSession(durationMinutes) {
       const now = new Date();
@@ -696,13 +748,11 @@
       renderView();
     }
 
-    // SINGLE-TAP WALKING NAVIGATION
     function findMyCarWalking() {
       if (!savedSpot) {
         alert("No car spot tagged yet! Select a duration to auto-tag your spot first.");
         return;
       }
-      // Official Google Maps Walking Mode Deep Link
       const walkingUrl = `https://www.google.com/maps/dir/?api=1&destination=${savedSpot.lat},${savedSpot.lng}&travelmode=walking`;
       window.open(walkingUrl, '_blank');
     }
@@ -713,13 +763,13 @@
     }
 
     // =========================================================================
-    // 5. CASCADE ENGINE: PROBE APPS WITHOUT IMMEDIATE PLAY STORE FALLBACK
+    // 5. CROSS-PLATFORM LAUNCHER: ANDROID INTENT / APPLE SCHEME & STORE FALLBACK
     // =========================================================================
     async function launchApplicableAppFlow(directAppOverride) {
       if (isLaunching) return;
       isLaunching = true;
 
-      // AUTOMATIC CAR TAGGING TRIGGER
+      // Automatically tag car spot whenever user initiates payment
       autoTagParkingSession(selectedDurationMins);
 
       const entity = currentMode === 'street' ? currentMuni : (sortedMalls[currentMallIdx] || sortedMalls[0]);
@@ -741,12 +791,7 @@
       }
 
       const isAndroid = /Android/i.test(navigator.userAgent);
-      if (!isAndroid) {
-        const primary = candidateApps[0] || entity.primaryApp;
-        window.open(`https://play.google.com/store/apps/details?id=${primary.package}`, '_blank');
-        isLaunching = false;
-        return;
-      }
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
       const alertCopy = document.getElementById('alert-copy');
       const alertTag = document.getElementById('alert-tag');
@@ -755,7 +800,7 @@
 
       let appOpened = false;
 
-      // Probe each candidate app
+      // Iterate through applicable apps sequentially
       for (let i = 0; i < candidateApps.length; i++) {
         const app = candidateApps[i];
         
@@ -764,7 +809,12 @@
         if (alertIcon) alertIcon.textContent = 'sync';
         if (launchBtnText) launchBtnText.textContent = `Opening ${app.name}...`;
 
-        appOpened = await probeAndLaunch(app.package);
+        if (isAndroid) {
+          appOpened = await probeAndroidApp(app.package);
+        } else if (isIOS && app.iosScheme) {
+          appOpened = await probeIosApp(app.iosScheme);
+        }
+
         if (appOpened) {
           localStorage.setItem('parkgrid_preferred_pkg', app.package);
           if (alertCopy) alertCopy.textContent = `Spot tagged & ${app.name} opened.`;
@@ -775,23 +825,35 @@
         }
       }
 
-      // Fallback to Play Store only if zero compatible apps installed
+      // If no compatible app is installed -> Redirect to respective App Store
       if (!appOpened) {
         const fallbackApp = entity.primaryApp || candidateApps[0];
-        if (alertCopy) alertCopy.textContent = `Spot tagged! No app installed. Opening Play Store for ${fallbackApp.name}...`;
-        if (alertTag) alertTag.textContent = 'STORE';
-        if (alertIcon) alertIcon.textContent = 'download';
-        if (launchBtnText) launchBtnText.textContent = `Get ${fallbackApp.name}`;
-
-        setTimeout(() => {
-          window.location.href = `https://play.google.com/store/apps/details?id=${fallbackApp.package}`;
-        }, 500);
+        
+        if (isIOS) {
+          if (alertCopy) alertCopy.textContent = `No app installed. Redirecting to App Store for ${fallbackApp.name}...`;
+          if (alertTag) alertTag.textContent = 'APP STORE';
+          if (alertIcon) alertIcon.textContent = 'download';
+          setTimeout(() => {
+            window.location.href = fallbackApp.iosStore || "https://apps.apple.com";
+          }, 500);
+        } else if (isAndroid) {
+          if (alertCopy) alertCopy.textContent = `No app installed. Redirecting to Google Play for ${fallbackApp.name}...`;
+          if (alertTag) alertTag.textContent = 'PLAY STORE';
+          if (alertIcon) alertIcon.textContent = 'download';
+          setTimeout(() => {
+            window.location.href = `https://play.google.com/store/apps/details?id=${fallbackApp.package}`;
+          }, 500);
+        } else {
+          // Desktop / Other: open direct web store link
+          window.open(`https://play.google.com/store/apps/details?id=${fallbackApp.package}`, '_blank');
+        }
       }
 
       setTimeout(() => { isLaunching = false; }, 800);
     }
 
-    function probeAndLaunch(packageName) {
+    // Android Intent Probing
+    function probeAndroidApp(packageName) {
       return new Promise((resolve) => {
         let timer = null;
         let isDone = false;
@@ -819,7 +881,6 @@
         window.addEventListener('pagehide', onPageHide);
         window.addEventListener('blur', onPageHide);
 
-        // Native Android Intent without fallback redirect parameter
         const intentUrl = `intent://#Intent;package=${packageName};action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end;`;
         window.location.href = intentUrl;
 
@@ -830,6 +891,47 @@
             resolve(document.visibilityState === 'hidden');
           }
         }, 400);
+      });
+    }
+
+    // Apple iOS Scheme Probing
+    function probeIosApp(schemeUrl) {
+      return new Promise((resolve) => {
+        let timer = null;
+        let isDone = false;
+
+        const onPageHide = () => {
+          if (!isDone) {
+            isDone = true;
+            cleanup();
+            resolve(true);
+          }
+        };
+
+        const cleanup = () => {
+          if (timer) clearTimeout(timer);
+          document.removeEventListener('visibilitychange', onVisibilityChange);
+          window.removeEventListener('pagehide', onPageHide);
+          window.removeEventListener('blur', onPageHide);
+        };
+
+        const onVisibilityChange = () => {
+          if (document.visibilityState === 'hidden') onPageHide();
+        };
+
+        document.addEventListener('visibilitychange', onVisibilityChange);
+        window.addEventListener('pagehide', onPageHide);
+        window.addEventListener('blur', onPageHide);
+
+        window.location.href = schemeUrl;
+
+        timer = setTimeout(() => {
+          if (!isDone) {
+            isDone = true;
+            cleanup();
+            resolve(document.visibilityState === 'hidden');
+          }
+        }, 450);
       });
     }
 
@@ -925,10 +1027,6 @@
           else if (full.includes("kajang") || full.includes("mpkj")) matched = municipalData.find(c => c.code === "MPKj");
           else if (full.includes("klang") || full.includes("mbdk")) matched = municipalData.find(c => c.code === "MBDK");
           else if (full.includes("sepang") || full.includes("cyberjaya")) matched = municipalData.find(c => c.code === "MPSp");
-          else if (full.includes("kuala langat")) matched = municipalData.find(c => c.code === "MPKL");
-          else if (full.includes("kuala selangor")) matched = municipalData.find(c => c.code === "MPKS");
-          else if (full.includes("hulu selangor")) matched = municipalData.find(c => c.code === "MPHS");
-          else if (full.includes("sabak bernam")) matched = municipalData.find(c => c.code === "MDSB");
           else if (full.includes("penang") || full.includes("george town")) matched = municipalData.find(c => c.code === "MBPP");
           else if (full.includes("seberang perai")) matched = municipalData.find(c => c.code === "MBSP");
           else if (full.includes("johor bahru") || full.includes("mbjb")) matched = municipalData.find(c => c.code === "MBJB");
@@ -958,16 +1056,22 @@
     }
 
     // =========================================================================
-    // 8. VIEW RENDERING (HANDLES STREET, MALL, AND MY SPOT MODES)
+    // 8. VIEW RENDERING
     // =========================================================================
     function renderView() {
       const isSpot = currentMode === 'spot';
       const isStreet = currentMode === 'street';
 
-      // Toggle Panels
       document.getElementById("parking-rate-panel").classList.toggle("hidden", isSpot);
       document.getElementById("my-spot-panel").classList.toggle("hidden", !isSpot);
       document.getElementById("mall-controls").classList.toggle("hidden", currentMode !== 'mall');
+
+      // Update Logos
+      const currentLogo = isStreet ? (currentMuni.logo || "") : (sortedMalls[currentMallIdx]?.logo || "");
+      const headerLogo = document.getElementById("header-council-logo");
+      const heroLogo = document.getElementById("hero-council-logo");
+      if (headerLogo) headerLogo.src = currentLogo;
+      if (heroLogo) heroLogo.src = currentLogo;
 
       // --- RENDERING "MY SPOT" (FIND MY CAR) ---
       if (isSpot) {
@@ -986,7 +1090,6 @@
         document.getElementById("hero-clock").textContent = savedSpot ? (distKm < 1 ? `${(distKm * 1000).toFixed(0)}m` : `${distKm.toFixed(1)}km`) : "NONE";
         document.getElementById("ring-sub").textContent = savedSpot ? `Tagged at ${savedSpot.time} (Exp: ${savedSpot.expiryTime || '-'})` : "Tap a duration to tag spot";
 
-        // Telemetry Tiles
         document.getElementById("tile-1-label").textContent = "DISTANCE";
         document.getElementById("tile-1-val").textContent = savedSpot ? (distKm < 1 ? `${(distKm * 1000).toFixed(0)}m` : `${distKm.toFixed(1)}km`) : "-";
 
