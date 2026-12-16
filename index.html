@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ParkGrid MY — GPS Parking & App Launcher</title>
+  
+  <!-- PWA Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ParkGrid MY">
+  <meta name="theme-color" content="#0D0E12" id="meta-theme-color">
+  <link rel="manifest" href="./manifest.json">
+  
+  <!-- Embedded High-Res Vector Favicon & App Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%234E5E8B'/%3E%3Cpath d='M192 128h80c53 0 96 36 96 88s-43 88-96 88h-48v80h-32V128zm32 144h48c35 0 64-21 64-56s-29-56-64-56h-48v112z' fill='%23F9F8FF'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%234E5E8B'/%3E%3Cpath d='M192 128h80c53 0 96 36 96 88s-43 88-96 88h-48v80h-32V128zm32 144h48c35 0 64-21 64-56s-29-56-64-56h-48v112z' fill='%23F9F8FF'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS & M3 Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'light-primary': '#4E5E8B',
+            'light-on-primary': '#F9F8FF',
+            'light-primary-container': '#B0C0F4',
+            'light-on-primary-container': '#2B3B66',
+            'light-secondary': '#595E72',
+            'light-on-secondary': '#F9F8FF',
+            'light-secondary-container': '#DDE2F9',
+            'light-on-secondary-container': '#4C5164',
+            'light-background': '#FAF8FE',
+            'light-on-background': '#30323B',
+            'light-surface': '#FAF8FE',
+            'light-surface-container-low': '#F4F3FA',
+            'light-surface-container': '#EEEDF6',
+            'light-surface-container-high': '#E8E7F1',
+            'light-surface-container-highest': '#E1E2ED',
+            'light-on-surface': '#30323B',
+            'light-on-surface-variant': '#5D5F68',
+            'light-outline': '#797A84',
+            'light-outline-variant': '#B0B1BC',
+            'dark-primary': '#BAC5EE',
+            'dark-on-primary': '#333F61',
+            'dark-primary-container': '#465174',
+            'dark-on-primary-container': '#DCE2FF',
+            'dark-secondary': '#C1C6DD',
+            'dark-on-secondary': '#3A4052',
+            'dark-secondary-container': '#353B4D',
+            'dark-on-secondary-container': '#B9BED5',
+            'dark-background': '#0D0E12',
+            'dark-on-background': '#E4E5F0',
+            'dark-surface': '#0D0E12',
+            'dark-surface-container-lowest': '#000000',
+            'dark-surface-container-low': '#121318',
+            'dark-surface-container': '#181920',
+            'dark-surface-container-high': '#1E1F26',
+            'dark-surface-container-highest': '#23252E',
+            'dark-on-surface': '#E4E5F0',
+            'dark-on-surface-variant': '#A9AAB5',
+            'dark-outline': '#73757F',
+            'dark-outline-variant': '#464750',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"IBM Plex Mono"', 'monospace'],
+            'mono': ['"IBM Plex Mono"', 'monospace'],
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+          }
+        },
+      },
+    };
+  </script>
+  
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { -webkit-tap-highlight-color: transparent; }
+  </style>
+</head>
+
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface flex flex-col relative shadow-2xl">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shadow-xs">
+          <span class="material-symbols-outlined text-base">local_parking</span>
+        </div>
+        <div>
+          <span class="font-headline text-base font-bold text-light-on-surface dark:text-dark-on-surface tracking-tight block leading-tight">ParkGrid <span class="text-light-primary dark:text-dark-primary font-mono text-xs">PWA</span></span>
+          <span id="header-council-sub" class="font-label text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant block">DBKL - Zone A</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <!-- PWA Install Button -->
+        <button id="pwa-install-btn" onclick="triggerPwaInstall()" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded-full font-label text-[10px] font-bold shadow-xs hover:opacity-90 active:scale-95 transition">
+          <span class="material-symbols-outlined text-xs">download_for_offline</span>
+          <span>INSTALL</span>
+        </button>
+
+        <!-- GPS Refresh -->
+        <button onclick="acquireLiveGPS()" type="button" class="inline-flex items-center gap-1 px-2 py-1 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full hover:opacity-90 transition">
+          <span id="gps-dot" class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
+          <span id="gps-status-label" class="font-label text-[10px] font-semibold">GPS</span>
+        </button>
+
+        <!-- Dark/Light Mode -->
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" class="inline-flex items-center justify-center w-7 h-7 bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface rounded-full">
+          <span id="theme-icon" class="material-symbols-outlined text-sm">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md px-gutter-lg pb-24 pt-gutter-md">
+
+      <!-- M3 Segmented Switcher -->
+      <section aria-label="Parking rate mode">
+        <div role="tablist" class="grid grid-cols-2 border border-light-outline/40 dark:border-dark-outline/40 rounded-full overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-0.5 shadow-xs">
+          <button role="tab" id="tab-street" aria-selected="true" onclick="selectRateTab('street')" class="rate-tab py-gutter-sm px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container transition font-label text-xs font-semibold flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-xs">traffic</span>
+            <span>MUNICIPAL STREET</span>
+          </button>
+          <button role="tab" id="tab-mall" aria-selected="false" onclick="selectRateTab('mall')" class="rate-tab py-gutter-sm px-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant transition font-label text-xs font-semibold flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-xs">storefront</span>
+            <span>MALL / FACILITY</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- GPS Coordinate Telemetry -->
+      <div class="flex items-center justify-between text-[11px] font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-1.5 rounded-lg border border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs text-light-primary dark:text-dark-primary">pin_drop</span><span id="coords-text">3.1488° N, 101.7133° E</span></span>
+        <span id="accuracy-pill" class="text-[10px] px-1.5 py-0.2 rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-primary dark:text-dark-primary font-bold">±12m</span>
+      </div>
+
+      <!-- Hero Telemetry Ring Card -->
+      <section class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl p-gutter-lg flex flex-col items-center gap-gutter-md border border-light-outline-variant/30 dark:border-dark-outline-variant/30 shadow-sm relative overflow-hidden">
+        
+        <div class="w-full flex items-start justify-between gap-gutter-sm">
+          <div class="min-w-0 flex-1">
+            <span id="clock-mode-label" class="font-label text-[11px] text-light-primary dark:text-dark-primary block uppercase tracking-wider font-semibold">COUNCIL JURISDICTION · STREET</span>
+            <h1 id="session-title" class="font-display text-xl font-bold text-light-on-surface dark:text-dark-on-surface mt-0.5 truncate">
+              DBKL - Zone A
+            </h1>
+            <p id="session-subtitle" class="font-body text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">KL City Centre • Triangulated</p>
+          </div>
+          <span id="session-tag" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-[10px] font-semibold shrink-0">
+            2H HOT ZONE
+          </span>
+        </div>
+
+        <!-- Progress Ring + Calculated Target Metric -->
+        <div class="relative w-44 h-44 flex items-center justify-center my-gutter-xs">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="8" class="text-light-surface-container-highest dark:text-dark-surface-container-highest"></circle>
+            <circle id="clock-ring" cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="140" class="text-light-primary dark:text-dark-primary transition-all duration-300"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-gutter-md">
+            <span id="ring-caption" class="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant font-medium">SELECTED TIME</span>
+            <div id="hero-clock" class="font-mono text-2xl text-light-on-surface dark:text-dark-on-surface tabular-nums mt-0.5 font-bold">
+              02:00:00
+            </div>
+            <span id="ring-sub" class="font-body text-xs text-light-primary dark:text-dark-primary tabular-nums mt-0.5 font-medium">
+              RM 4.00 required
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 Telemetry Tiles -->
+        <div class="w-full grid grid-cols-3 gap-gutter-sm">
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-lg p-gutter-md flex flex-col gap-1 border border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+            <span id="tile-1-label" class="font-label text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">EST. FEE</span>
+            <span id="tile-1-val" class="font-mono text-xs text-light-primary dark:text-dark-primary tabular-nums font-semibold">RM 4.00</span>
+          </div>
+
+          <div id="status-tile" class="bg-warning-container text-on-warning-container rounded-lg p-gutter-md flex flex-col gap-1">
+            <span id="tile-2-label" class="font-label text-[10px]">2-HR ZONE</span>
+            <span id="tile-2-val" class="font-mono text-xs tabular-nums font-semibold">RM 4.00 MAX</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-lg p-gutter-md flex flex-col gap-1 border border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+            <span id="tile-3-label" class="font-label text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">FULL DAY</span>
+            <span id="tile-3-val" class="font-mono text-xs text-light-on-surface dark:text-dark-on-surface tabular-nums font-semibold">RM 26.50</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alert Banner -->
+      <div id="alert-banner" class="bg-warning-container text-on-warning-container rounded-xl px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm shadow-xs">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span id="alert-icon" class="material-symbols-outlined text-lg shrink-0">notifications_active</span>
+          <p id="alert-copy" class="font-body text-xs text-pretty font-medium leading-tight">
+            Mon-Sat: 7:30 AM - 6:00 PM (Free Sun & PH).
+          </p>
+        </div>
+        <span id="alert-tag" class="font-label text-[10px] tabular-nums shrink-0 font-bold">LIVE</span>
+      </div>
+
+      <!-- Duration Selection & App Launcher -->
+      <section class="p-gutter-md bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant/30 dark:border-dark-outline-variant/30 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-[11px] font-semibold uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap Duration to Launch App</span>
+          <span id="slider-time-label" class="font-mono text-xs text-light-primary dark:text-dark-primary font-bold">2h 00m (120 min)</span>
+        </div>
+
+        <!-- Quick Duration Chips -->
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" onclick="chooseDuration(30)" class="duration-chip py-1.5 rounded-lg border border-light-outline/30 dark:border-dark-outline/30 font-mono text-xs font-semibold hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition">
+            30m
+          </button>
+          <button type="button" onclick="chooseDuration(60)" class="duration-chip py-1.5 rounded-lg border border-light-outline/30 dark:border-dark-outline/30 font-mono text-xs font-semibold hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition">
+            1h
+          </button>
+          <button type="button" onclick="chooseDuration(120)" class="duration-chip active-chip py-1.5 rounded-lg border border-light-primary dark:border-dark-primary bg-light-primary/20 dark:bg-dark-primary/20 font-mono text-xs font-semibold text-light-primary dark:text-dark-primary transition">
+            2h
+          </button>
+          <button type="button" onclick="chooseDuration(240)" class="duration-chip py-1.5 rounded-lg border border-light-outline/30 dark:border-dark-outline/30 font-mono text-xs font-semibold hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition">
+            4h
+          </button>
+        </div>
+
+        <!-- Slider -->
+        <input 
+          type="range" 
+          id="duration-slider" 
+          min="15" 
+          max="480" 
+          step="15" 
+          value="120" 
+          oninput="onSliderDrag(this.value)"
+          class="w-full h-2 bg-light-surface-container-highest dark:bg-dark-surface-container-highest rounded-lg appearance-none cursor-pointer accent-light-primary dark:accent-dark-primary"
+        >
+
+        <!-- Primary Launch Button -->
+        <button 
+          id="btn-launch-app" 
+          type="button" 
+          onclick="launchTargetApp()" 
+          class="w-full py-3 px-gutter-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded-xl font-headline text-xs font-bold flex items-center justify-between gap-2 shadow-md hover:opacity-95 active:scale-[0.98] transition"
+        >
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="material-symbols-outlined text-base">open_in_new</span>
+            <span id="launch-btn-text" class="truncate">Open Flexi Parking</span>
+          </div>
+          <span id="launch-btn-fee" class="font-mono text-[11px] bg-black/20 px-2 py-0.5 rounded-md shrink-0">RM 4.00</span>
+        </button>
+
+        <!-- Supported Apps Selector -->
+        <div>
+          <span class="font-label text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant block uppercase tracking-wider mb-1.5">Compatible Council Apps:</span>
+          <div id="supported-apps-container" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </section>
+
+      <!-- Facility Navigation Controls (Mall Mode) -->
+      <section id="mall-controls" class="hidden grid grid-cols-2 gap-gutter-md">
+        <button type="button" onclick="cycleNearest(-1)" class="inline-flex items-center justify-center gap-1 px-gutter-md py-gutter-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full font-label text-xs font-semibold">
+          <span class="material-symbols-outlined text-xs">skip_previous</span>
+          <span>Prev Facility</span>
+        </button>
+
+        <button type="button" onclick="cycleNearest(1)" class="inline-flex items-center justify-center gap-1 px-gutter-md py-gutter-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded-full font-label text-xs font-semibold">
+          <span>Next Facility</span>
+          <span class="material-symbols-outlined text-xs">skip_next</span>
+        </button>
+      </section>
+
+      <!-- Google Maps Action -->
+      <section class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl p-gutter-md flex items-center justify-between gap-gutter-md border border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-10 h-10 rounded-lg bg-light-secondary-container dark:bg-dark-secondary-container flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0">
+            <span class="material-symbols-outlined text-xl">directions_car</span>
+          </div>
+          <div class="min-w-0">
+            <span id="nav-card-title" class="font-label text-xs font-bold block truncate">KL City Centre</span>
+            <p id="nav-card-desc" class="font-body text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Street Parking Bay Area</p>
+          </div>
+        </div>
+        <a id="nav-btn" href="#" target="_blank" class="px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-label text-xs font-semibold shrink-0 flex items-center gap-1 hover:opacity-90">
+          <span class="material-symbols-outlined text-xs">navigation</span>
+          <span>MAPS</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="sticky bottom-0 z-20 bg-light-surface-container dark:bg-dark-surface-container px-gutter-sm py-gutter-sm grid grid-cols-4 border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+      <a href="javascript:void(0)" onclick="selectRateTab('street')" class="flex flex-col items-center justify-center gap-1 text-light-on-surface dark:text-dark-on-surface">
+        <div id="nav-pill-street" class="w-14 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-base">traffic</span>
+        </div>
+        <span class="font-label text-[10px]">Street</span>
+      </a>
+
+      <a href="javascript:void(0)" onclick="selectRateTab('mall')" class="flex flex-col items-center justify-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <div id="nav-pill-mall" class="w-14 h-7 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-base">storefront</span>
+        </div>
+        <span class="font-label text-[10px]">Malls</span>
+      </a>
+
+      <a href="javascript:void(0)" onclick="acquireLiveGPS()" class="flex flex-col items-center justify-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <div class="w-14 h-7 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-base">explore</span>
+        </div>
+        <span class="font-label text-[10px]">GPS Sync</span>
+      </a>
+
+      <a href="javascript:void(0)" onclick="triggerPwaInstall()" class="flex flex-col items-center justify-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <div class="w-14 h-7 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-base">install_mobile</span>
+        </div>
+        <span class="font-label text-[10px]">Install</span>
+      </a>
+    </nav>
+
+    <!-- iOS Add to Home Screen Instructions Modal -->
+    <div id="ios-install-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-light-surface dark:bg-dark-surface-container rounded-2xl w-full max-w-sm p-5 border border-light-outline-variant/30 dark:border-dark-outline-variant/30 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-2xl">install_mobile</span>
+            <h3 class="font-headline font-bold text-base">Install ParkGrid on iOS</h3>
+          </div>
+          <button onclick="closeIosModal()" type="button" class="w-7 h-7 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-sm">close</span>
+          </button>
+        </div>
+        <p class="font-body text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">
+          Apple iOS Safari does not support one-click web installation. Follow these 2 steps to add ParkGrid as an app:
+        </p>
+        <div class="space-y-2 text-xs font-mono">
+          <div class="flex items-center gap-3 p-2 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <span class="w-5 h-5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center text-[10px] font-bold">1</span>
+            <span>Tap the <strong>Share</strong> button in Safari toolbar</span>
+          </div>
+          <div class="flex items-center gap-3 p-2 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <span class="w-5 h-5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center text-[10px] font-bold">2</span>
+            <span>Scroll down and select <strong>"Add to Home Screen"</strong></span>
+          </div>
+        </div>
+        <button onclick="closeIosModal()" type="button" class="w-full py-2.5 rounded-xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline text-xs font-bold">
+          Understood
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PWA INSTALL & SERVICE WORKER ENGINE
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    // Listen for beforeinstallprompt event (Android / Chromium)
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.add('hidden');
+      document.getElementById('alert-copy').textContent = 'ParkGrid PWA installed successfully on your home screen.';
+      document.getElementById('alert-tag').textContent = 'PWA';
+    });
+
+    function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            document.getElementById('pwa-install-btn').classList.add('hidden');
+          }
+          deferredInstallPrompt = null;
+        });
+      } else {
+        // Detect iOS
+        const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (isIos) {
+          document.getElementById('ios-install-modal').classList.remove('hidden');
+        } else {
+          alert('ParkGrid is already installed or your browser supports installing via the browser settings menu (⋮).');
+        }
+      }
+    }
+
+    function closeIosModal() {
+      document.getElementById('ios-install-modal').classList.add('hidden');
+    }
+
+    // Register Service Worker for offline shell caching
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          console.log('[PWA] Service Worker registered:', reg.scope);
+        }).catch((err) => {
+          console.log('[PWA] Service Worker registration skipped or unavailable offline:', err);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 2. PARKING APPS REGISTRY (FROM CSV)
+    // =========================================================================
+    const PARKING_APPS = {
+      flexiparking: { name: "Flexi Parking", package: "my.com.lits.flexiparking2" },
+      jomparking: { name: "JomParking", package: "com.appcable.jomparking.app" },
+      tng: { name: "Touch 'n Go eWallet", package: "my.com.tngdigital.ewallet" },
+      setel: { name: "Setel", package: "com.setel.mobile" },
+      smartselangor: { name: "Smart Selangor Parking", package: "my.com.lits.smartselangorparking" },
+      psp: { name: "Penang Smart Parking", package: "com.psp.psppark" },
+      parkmax: { name: "Parkmax @ JOHOR", package: "my.com.southmax.parkmax" },
+      parkatperak: { name: "Park@Perak", package: "my.gov.onegovappstore.parkatperak" },
+      melaka: { name: "MELAKA SMART PARKING", package: "my.com.aimforce.smartparking.melaka" },
+      pahanggo: { name: "PahangGo", package: "com.pahanggo" },
+      snatchp: { name: "Snatch-P", package: "com.snatchpark.snatchpark" },
+      sabah: { name: "Sabah Smart Parking", package: "my.com.sabahsmartparking.sabahsmartparking" },
+      borneokch: { name: "BorneoParkKCH", package: "my.com.codesquad.borneoparkkch" },
+      borneobtu: { name: "BorneoParkBTU", package: "my.com.codesquad.borneoparkbtu" }
+    };
+
+    // All 18 Councils
+    const municipalData = [
+      {
+        code: "DBKL - Zone A", council: "Dewan Bandaraya Kuala Lumpur", area: "KL City Centre",
+        normalRate: "RM1.50 (1st hr), RM2.50 (sub)", twoHourZone: "RM4.00 max", fullDay: "RM26.50",
+        hoursText: "Mon-Sat: 7:30 AM - 6:00 PM (Free Sun & PH)", primaryApp: PARKING_APPS.flexiparking,
+        apps: [PARKING_APPS.flexiparking, PARKING_APPS.tng, PARKING_APPS.jomparking, PARKING_APPS.setel],
+        center: [3.1488, 101.7133], bbox: [3.115, 101.660, 3.180, 101.745],
+        calcFee: (m) => m <= 60 ? 1.50 : (m <= 120 ? 4.00 : 4.00 + Math.ceil((m - 120)/60) * 2.50)
+      },
+      {
+        code: "DBKL - Zone B", council: "Dewan Bandaraya Kuala Lumpur", area: "KL Suburbs",
+        normalRate: "RM1.00 / hour", twoHourZone: "RM2.00 max", fullDay: "RM11.00",
+        hoursText: "Mon-Sat: 7:30 AM - 6:00 PM (Free Sun & PH)", primaryApp: PARKING_APPS.flexiparking,
+        apps: [PARKING_APPS.flexiparking, PARKING_APPS.tng, PARKING_APPS.jomparking],
+        center: [3.1950, 101.7100], bbox: [3.080, 101.630, 3.230, 101.765],
+        calcFee: (m) => Math.ceil(m / 60) * 1.00
+      },
+      {
+        code: "DBKL - Zone C", council: "Dewan Bandaraya Kuala Lumpur", area: "KL Outer Areas",
+        normalRate: "RM0.80 / hour", twoHourZone: "RM1.60 max", fullDay: "RM8.80",
+        hoursText: "Mon-Sat: 7:30 AM - 6:00 PM (Free Sun & PH)", primaryApp: PARKING_APPS.flexiparking,
+        apps: [PARKING_APPS.flexiparking, PARKING_APPS.tng],
+        center: [3.0750, 101.7150], bbox: [3.040, 101.620, 3.250, 101.770],
+        calcFee: (m) => Math.ceil(m / 60) * 0.80
+      },
+      {
+        code: "MBPJ", council: "Majlis Bandaraya Petaling Jaya", area: "Petaling Jaya",
+        normalRate: "RM0.60 / hour", twoHourZone: "RM0.60 / 30 min (max RM2.40)", fullDay: "RM5.00",
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.flexiparking, PARKING_APPS.tng, PARKING_APPS.setel],
+        center: [3.1073, 101.6067], bbox: [3.070, 101.570, 3.190, 101.665],
+        calcFee: (m) => Math.ceil(m / 60) * 0.60
+      },
+      {
+        code: "MBSJ", council: "Majlis Bandaraya Subang Jaya", area: "Subang Jaya, USJ, Puchong",
+        normalRate: "RM0.53 / hour (incl. SST)", twoHourZone: "RM0.53 / 30 min (max RM2.12)", fullDay: "RM4.24",
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.flexiparking, PARKING_APPS.tng, PARKING_APPS.setel],
+        center: [3.0538, 101.5898], bbox: [2.970, 101.530, 3.090, 101.720],
+        calcFee: (m) => Math.ceil(m / 60) * 0.53
+      },
+      {
+        code: "MBSA", council: "Majlis Bandaraya Shah Alam", area: "Shah Alam",
+        normalRate: "RM0.64 / hour (incl. SST)", twoHourZone: "RM1.27 / hour (max RM2.54)", fullDay: "RM5.76",
+        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.flexiparking, PARKING_APPS.tng],
+        center: [3.0738, 101.5183], bbox: [2.960, 101.440, 3.190, 101.570],
+        calcFee: (m) => Math.ceil(m / 60) * 0.64
+      },
+      {
+        code: "MPS", council: "Majlis Perbandaran Selayang", area: "Selayang, Gombak, Rawang",
+        normalRate: "RM0.53 / hour", twoHourZone: "RM0.53 / 30 min (max RM2.12)", fullDay: "RM5.83",
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.flexiparking, PARKING_APPS.tng],
+        center: [3.2435, 101.6465], bbox: [3.210, 101.480, 3.420, 101.770],
+        calcFee: (m) => Math.ceil(m / 60) * 0.53
+      },
+      {
+        code: "MPAJ", council: "Majlis Perbandaran Ampang Jaya", area: "Ampang Jaya, Pandan",
+        normalRate: "RM0.50 / hour", twoHourZone: "RM0.50 / 30 min (max RM2.00)", fullDay: "RM5.50 (Mon-Fri), RM2.50 (Sat)",
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM; Sat: 8:00 AM - 1:00 PM", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.flexiparking, PARKING_APPS.tng],
+        center: [3.1500, 101.7600], bbox: [3.100, 101.740, 3.240, 101.830],
+        calcFee: (m) => Math.ceil(m / 60) * 0.50
+      },
+      {
+        code: "MPKj", council: "Majlis Perbandaran Kajang", area: "Kajang, Cheras, Bangi",
+        normalRate: "RM0.50 / hour", twoHourZone: "RM0.50 / 30 min (max RM2.00)", fullDay: "RM5.50",
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.flexiparking, PARKING_APPS.tng],
+        center: [2.9935, 101.7896], bbox: [2.860, 101.710, 3.100, 101.930],
+        calcFee: (m) => Math.ceil(m / 60) * 0.50
+      },
+      {
+        code: "MBDK", council: "Majlis Bandaraya Diraja Klang", area: "Klang",
+        normalRate: "RM0.50 / hour", twoHourZone: "RM0.50 / 30 min (max RM2.00)", fullDay: "RM3.90",
+        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.flexiparking, PARKING_APPS.tng],
+        center: [3.0449, 101.4456], bbox: [2.950, 101.300, 3.130, 101.490],
+        calcFee: (m) => Math.ceil(m / 60) * 0.50
+      },
+      {
+        code: "MPSp", council: "Majlis Perbandaran Sepang", area: "Sepang, Cyberjaya",
+        normalRate: "RM0.50 / hour", twoHourZone: "Standard bays only", fullDay: "RM4.00",
+        hoursText: "Mon-Fri: 8:00 AM - 6:30 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.flexiparking, PARKING_APPS.tng],
+        center: [2.9213, 101.6559], bbox: [2.620, 101.550, 2.970, 101.760],
+        calcFee: (m) => Math.ceil(m / 60) * 0.50
+      },
+      {
+        code: "MPKL", council: "Majlis Perbandaran Kuala Langat", area: "Kuala Langat, Banting",
+        normalRate: "RM0.40 / hour", twoHourZone: "Standard bays only", fullDay: "RM3.60",
+        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.flexiparking, PARKING_APPS.tng],
+        center: [2.8139, 101.4988], bbox: [2.700, 101.350, 2.960, 101.620],
+        calcFee: (m) => Math.ceil(m / 60) * 0.40
+      },
+      {
+        code: "MPKS", council: "Majlis Perbandaran Kuala Selangor", area: "Kuala Selangor",
+        normalRate: "RM0.53 / hour (incl. SST)", twoHourZone: "Standard bays only", fullDay: "RM4.77",
+        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.flexiparking, PARKING_APPS.tng],
+        center: [3.3400, 101.2500], bbox: [3.180, 101.120, 3.480, 101.520],
+        calcFee: (m) => Math.ceil(m / 60) * 0.53
+      },
+      {
+        code: "MPHS", council: "Majlis Perbandaran Hulu Selangor", area: "Hulu Selangor",
+        normalRate: "RM0.50 / hour", twoHourZone: "Standard bays only", fullDay: "RM5.00",
+        hoursText: "Mon-Fri: 8:00 AM - 6:00 PM (Free Sat, Sun & PH)", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.flexiparking, PARKING_APPS.tng],
+        center: [3.5600, 101.6500], bbox: [3.350, 101.380, 3.790, 101.820],
+        calcFee: (m) => Math.ceil(m / 60) * 0.50
+      },
+      {
+        code: "MDSB", council: "Majlis Daerah Sabak Bernam", area: "Sabak Bernam",
+        normalRate: "Free", twoHourZone: "None", fullDay: "Free",
+        hoursText: "No paid street parking zones", primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor], center: [3.7667, 100.9833], bbox: [3.480, 100.850, 3.890, 101.200],
+        calcFee: () => 0.00
+      },
+      {
+        code: "MBPP", council: "Majlis Bandaraya Pulau Pinang", area: "Penang Island",
+        normalRate: "RM1.20 / hour (RM0.60 / 30 min)", twoHourZone: "Standard bays only", fullDay: "RM9.00",
+        hoursText: "Mon-Sat: 8:00 AM - 6:00 PM (Free Sun & PH)", primaryApp: PARKING_APPS.psp,
+        apps: [PARKING_APPS.psp, PARKING_APPS.tng], center: [5.4141, 100.3288], bbox: [5.240, 100.160, 5.500, 100.360],
+        calcFee: (m) => Math.ceil(m / 30) * 0.60
+      },
+      {
+        code: "MBSP", council: "Majlis Bandaraya Seberang Perai", area: "Seberang Perai",
+        normalRate: "RM0.80 / hour (RM0.40 / 30 min)", twoHourZone: "Standard bays only", fullDay: "RM6.00",
+        hoursText: "Mon-Sat: 8:00 AM - 6:00 PM (Free Sun & PH)", primaryApp: PARKING_APPS.psp,
+        apps: [PARKING_APPS.psp, PARKING_APPS.tng], center: [5.3630, 100.4468], bbox: [5.100, 100.340, 5.600, 100.560],
+        calcFee: (m) => Math.ceil(m / 30) * 0.40
+      },
+      {
+        code: "MBJB", council: "Majlis Bandaraya Johor Bahru", area: "Johor Bahru",
+        normalRate: "RM0.60 / hour (RM0.40 / 30 min)", twoHourZone: "Controlled lots: RM1.00 / hr", fullDay: "Subject to zone",
+        hoursText: "Daily: 8:00 AM - 6:00 PM", primaryApp: PARKING_APPS.parkmax,
+        apps: [PARKING_APPS.parkmax, PARKING_APPS.tng], center: [1.4927, 103.7414], bbox: [1.420, 103.620, 1.600, 103.860],
+        calcFee: (m) => Math.ceil(m / 30) * 0.40
+      }
+    ];
+
+    const carparks = [
+      {
+        name: "Pavilion Kuala Lumpur", category: "Shopping Mall", city: "Bukit Bintang, KL",
+        lat: 3.1488, lng: 101.7133, gracePeriod: 15, dailyMax: 40.00,
+        primaryApp: PARKING_APPS.tng, apps: [PARKING_APPS.tng, PARKING_APPS.setel],
+        calcFee: (m) => m <= 15 ? 0 : Math.ceil(m / 60) * 4.00
+      },
+      {
+        name: "Suria KLCC", category: "Shopping Mall", city: "KL City Centre",
+        lat: 3.1579, lng: 101.7118, gracePeriod: 15, dailyMax: 60.00,
+        primaryApp: PARKING_APPS.setel, apps: [PARKING_APPS.setel, PARKING_APPS.tng],
+        calcFee: (m) => m <= 15 ? 0 : (m <= 60 ? 5.00 : 5.00 + Math.ceil((m - 60)/60) * 4.00)
+      },
+      {
+        name: "Mid Valley Megamall", category: "Shopping Mall", city: "Mid Valley City, KL",
+        lat: 3.1177, lng: 101.6778, gracePeriod: 15, dailyMax: 54.00,
+        primaryApp: PARKING_APPS.tng, apps: [PARKING_APPS.tng, PARKING_APPS.setel],
+        calcFee: (m) => m <= 15 ? 0 : (m <= 180 ? 3.00 : 3.00 + Math.ceil((m - 180)/60) * 2.50)
+      },
+      {
+        name: "Sunway Pyramid", category: "Shopping Mall", city: "Subang Jaya, Selangor",
+        lat: 3.0733, lng: 101.6078, gracePeriod: 10, dailyMax: 15.00,
+        primaryApp: PARKING_APPS.tng, apps: [PARKING_APPS.tng, PARKING_APPS.smartselangor],
+        calcFee: (m) => m <= 10 ? 0 : (m <= 120 ? 2.00 : 2.00 + Math.ceil((m - 120)/60) * 1.00)
+      }
+    ];
+
+    let currentMode = 'street';
+    let userLat = 3.1488;
+    let userLng = 101.7133;
+    let currentMuni = municipalData[0];
+    let sortedMalls = carparks;
+    let currentMallIdx = 0;
+    let selectedDurationMins = 120;
+    let activeTargetApp = municipalData[0].primaryApp;
+
+    function getDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
+      return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
+    }
+
+    function launchTargetApp(appOverride) {
+      const targetApp = appOverride || activeTargetApp;
+      if (!targetApp || !targetApp.package) return;
+
+      const pkg = targetApp.package;
+      const appName = targetApp.name;
+      const playStoreUrl = `https://play.google.com/store/apps/details?id=${pkg}`;
+      const isAndroid = /Android/i.test(navigator.userAgent);
+
+      document.getElementById('alert-copy').textContent = `Opening ${appName}... Redirecting to Play Store if not installed.`;
+      document.getElementById('alert-tag').textContent = 'APP';
+      document.getElementById('alert-icon').textContent = 'open_in_new';
+
+      if (isAndroid) {
+        const intentUrl = `intent://#Intent;package=${pkg};action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;S.browser_fallback_url=${encodeURIComponent(playStoreUrl)};end`;
+        window.location.href = intentUrl;
+      } else {
+        window.open(playStoreUrl, '_blank');
+      }
+    }
+
+    function chooseDuration(minutes) {
+      selectedDurationMins = parseInt(minutes);
+      document.getElementById('duration-slider').value = minutes;
+      updateDurationDisplay();
+      launchTargetApp();
+    }
+
+    function onSliderDrag(val) {
+      selectedDurationMins = parseInt(val);
+      updateDurationDisplay();
+    }
+
+    function updateDurationDisplay() {
+      const h = Math.floor(selectedDurationMins / 60);
+      const m = selectedDurationMins % 60;
+      document.getElementById('slider-time-label').textContent = `${h}h ${String(m).padStart(2,'0')}m (${selectedDurationMins} min)`;
+      
+      document.querySelectorAll('.duration-chip').forEach(btn => {
+        const text = btn.textContent.trim();
+        const chipMin = text.includes('h') ? parseInt(text) * 60 : parseInt(text);
+        if (chipMin === selectedDurationMins) {
+          btn.className = "duration-chip active-chip py-1.5 rounded-lg border border-light-primary dark:border-dark-primary bg-light-primary/20 dark:bg-dark-primary/20 font-mono text-xs font-semibold text-light-primary dark:text-dark-primary transition";
+        } else {
+          btn.className = "duration-chip py-1.5 rounded-lg border border-light-outline/30 dark:border-dark-outline/30 font-mono text-xs font-semibold hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition";
+        }
+      });
+      renderView();
+    }
+
+    function acquireLiveGPS() {
+      const dot = document.getElementById("gps-dot");
+      const label = document.getElementById("gps-status-label");
+      label.textContent = "SYNC";
+      dot.className = "w-2 h-2 rounded-full bg-warning animate-ping";
+
+      if (!navigator.geolocation) {
+        label.textContent = "NO GPS";
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userLat = pos.coords.latitude;
+          userLng = pos.coords.longitude;
+          const acc = pos.coords.accuracy || 15;
+          document.getElementById("coords-text").textContent = `${userLat.toFixed(4)}° N, ${userLng.toFixed(4)}° E`;
+          document.getElementById("accuracy-pill").textContent = `±${acc.toFixed(0)}m`;
+          label.textContent = "LIVE";
+          dot.className = "w-2 h-2 rounded-full bg-success animate-pulse";
+          runTriangulation();
+        },
+        () => {
+          label.textContent = "DENIED";
+          dot.className = "w-2 h-2 rounded-full bg-warning";
+          runTriangulation();
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    async function runTriangulation() {
+      let matched = null;
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${userLat}&lon=${userLng}&format=json`, {
+          headers: { 'Accept-Language': 'en' }
+        });
+        if (res.ok) {
+          const json = await res.json();
+          const addr = json.address || {};
+          const full = [addr.city, addr.municipality, addr.county, addr.suburb, addr.state_district].filter(Boolean).join(" ").toLowerCase();
+
+          if (full.includes("kuala lumpur")) {
+            const dKLCC = getDistance(userLat, userLng, 3.1579, 101.7118);
+            if (dKLCC <= 4.5) matched = municipalData.find(c => c.code === "DBKL - Zone A");
+            else if (dKLCC <= 9.0) matched = municipalData.find(c => c.code === "DBKL - Zone B");
+            else matched = municipalData.find(c => c.code === "DBKL - Zone C");
+          } else if (full.includes("petaling jaya") || full.includes("mbpj")) matched = municipalData.find(c => c.code === "MBPJ");
+          else if (full.includes("subang jaya") || full.includes("mbsj") || full.includes("puchong")) matched = municipalData.find(c => c.code === "MBSJ");
+          else if (full.includes("shah alam") || full.includes("mbsa")) matched = municipalData.find(c => c.code === "MBSA");
+          else if (full.includes("selayang") || full.includes("mps")) matched = municipalData.find(c => c.code === "MPS");
+          else if (full.includes("ampang jaya") || full.includes("mpaj")) matched = municipalData.find(c => c.code === "MPAJ");
+          else if (full.includes("kajang") || full.includes("mpkj")) matched = municipalData.find(c => c.code === "MPKj");
+          else if (full.includes("klang") || full.includes("mbdk")) matched = municipalData.find(c => c.code === "MBDK");
+          else if (full.includes("sepang") || full.includes("cyberjaya")) matched = municipalData.find(c => c.code === "MPSp");
+          else if (full.includes("kuala langat")) matched = municipalData.find(c => c.code === "MPKL");
+          else if (full.includes("kuala selangor")) matched = municipalData.find(c => c.code === "MPKS");
+          else if (full.includes("hulu selangor")) matched = municipalData.find(c => c.code === "MPHS");
+          else if (full.includes("sabak bernam")) matched = municipalData.find(c => c.code === "MDSB");
+          else if (full.includes("penang") || full.includes("george town")) matched = municipalData.find(c => c.code === "MBPP");
+          else if (full.includes("seberang perai")) matched = municipalData.find(c => c.code === "MBSP");
+          else if (full.includes("johor bahru") || full.includes("mbjb")) matched = municipalData.find(c => c.code === "MBJB");
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+
+      if (!matched) {
+        let minD = Infinity;
+        matched = municipalData[0];
+        for (let m of municipalData) {
+          const d = getDistance(userLat, userLng, m.center[0], m.center[1]);
+          if (d < minD) { minD = d; matched = m; }
+        }
+      }
+
+      currentMuni = matched;
+      activeTargetApp = currentMuni.primaryApp;
+      document.getElementById("header-council-sub").textContent = currentMuni.code;
+
+      sortedMalls = carparks.map(cp => ({
+        ...cp,
+        distance: getDistance(userLat, userLng, cp.lat, cp.lng)
+      })).sort((a, b) => a.distance - b.distance);
+
+      renderView();
+    }
+
+    function renderView() {
+      const isStreet = currentMode === 'street';
+      const entity = isStreet ? currentMuni : (sortedMalls[currentMallIdx] || sortedMalls[0]);
+      if (!entity) return;
+
+      document.getElementById("clock-mode-label").textContent = isStreet ? "COUNCIL JURISDICTION · STREET" : "FACILITY PARKING · MALL";
+      document.getElementById("session-title").textContent = entity.name || entity.code;
+      document.getElementById("session-subtitle").textContent = isStreet ? `${entity.council} • ${entity.area}` : `${entity.city} • ${(entity.distance || 0).toFixed(1)}km away`;
+      document.getElementById("session-tag").textContent = isStreet ? (entity.twoHourZone.includes("max") ? "2H HOT ZONE" : "OPEN BAY") : "CASHLESS BARRIER";
+
+      let calculatedFee = entity.calcFee ? entity.calcFee(selectedDurationMins) : 0;
+      if (entity.dailyMax) calculatedFee = Math.min(calculatedFee, entity.dailyMax);
+
+      const h = Math.floor(selectedDurationMins / 60);
+      const m = selectedDurationMins % 60;
+      document.getElementById("hero-clock").textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00`;
+      document.getElementById("ring-sub").textContent = `RM ${calculatedFee.toFixed(2)} required`;
+
+      document.getElementById("tile-1-label").textContent = "EST. FEE";
+      document.getElementById("tile-1-val").textContent = `RM ${calculatedFee.toFixed(2)}`;
+
+      document.getElementById("tile-2-label").textContent = isStreet ? "2-HR ZONE" : "GRACE";
+      document.getElementById("tile-2-val").textContent = isStreet ? (entity.twoHourZone.split(" ")[0] || "N/A") : `${entity.gracePeriod} MINS`;
+
+      document.getElementById("tile-3-label").textContent = isStreet ? "FULL DAY" : "DAILY MAX";
+      document.getElementById("tile-3-val").textContent = isStreet ? (entity.fullDay.split(" ")[0] || "N/A") : `RM ${entity.dailyMax.toFixed(2)}`;
+
+      document.getElementById("launch-btn-text").textContent = `Open ${activeTargetApp.name}`;
+      document.getElementById("launch-btn-fee").textContent = `RM ${calculatedFee.toFixed(2)}`;
+
+      const appContainer = document.getElementById("supported-apps-container");
+      appContainer.innerHTML = (entity.apps || [activeTargetApp]).map(a => {
+        const isActive = a.package === activeTargetApp.package;
+        const activeClass = isActive 
+          ? "bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-bold shadow-xs" 
+          : "bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface-variant dark:text-dark-on-surface-variant";
+        return `<button type="button" onclick="launchTargetApp({name:'${a.name}',package:'${a.package}'})" class="px-2.5 py-1 rounded-md text-[10px] font-mono transition ${activeClass}">
+          ${a.name}
+        </button>`;
+      }).join('');
+
+      const navTitle = isStreet ? entity.area : entity.name;
+      const navDesc = isStreet ? entity.council : entity.city;
+      document.getElementById("nav-card-title").textContent = navTitle;
+      document.getElementById("nav-card-desc").textContent = navDesc;
+      document.getElementById("nav-btn").href = isStreet 
+        ? `https://www.google.com/maps/search/parking+near+${encodeURIComponent(entity.area + ' ' + entity.council)}`
+        : `https://www.google.com/maps/dir/?api=1&destination=${entity.lat},${entity.lng}`;
+
+      const fraction = Math.min(selectedDurationMins / 240, 1);
+      document.getElementById("clock-ring").setAttribute("stroke-dashoffset", 326.7 - (326.7 * fraction));
+
+      document.getElementById("mall-controls").classList.toggle("hidden", isStreet);
+    }
+
+    function selectRateTab(mode) {
+      currentMode = mode;
+      const tabStreet = document.getElementById("tab-street");
+      const tabMall = document.getElementById("tab-mall");
+      const navStreet = document.getElementById("nav-pill-street");
+      const navMall = document.getElementById("nav-pill-mall");
+
+      const activeClasses = ["bg-light-secondary-container", "dark:bg-dark-secondary-container", "text-light-on-secondary-container", "dark:text-dark-on-secondary-container"];
+      const inactiveClasses = ["text-light-on-surface-variant", "dark:text-dark-on-surface-variant"];
+
+      if (mode === 'street') {
+        tabStreet.classList.add(...activeClasses);
+        tabStreet.classList.remove(...inactiveClasses);
+        tabMall.classList.remove(...activeClasses);
+        tabMall.classList.add(...inactiveClasses);
+        navStreet.className = "w-14 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center";
+        navMall.className = "w-14 h-7 rounded-full flex items-center justify-center";
+        activeTargetApp = currentMuni.primaryApp;
+      } else {
+        tabMall.classList.add(...activeClasses);
+        tabMall.classList.remove(...inactiveClasses);
+        tabStreet.classList.remove(...activeClasses);
+        tabStreet.classList.add(...inactiveClasses);
+        navMall.className = "w-14 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center";
+        navStreet.className = "w-14 h-7 rounded-full flex items-center justify-center";
+        const cp = sortedMalls[currentMallIdx] || sortedMalls[0];
+        activeTargetApp = cp.primaryApp;
+      }
+      renderView();
+    }
+
+    function cycleNearest(dir) {
+      if (!sortedMalls.length) return;
+      currentMallIdx += dir;
+      if (currentMallIdx < 0) currentMallIdx = sortedMalls.length - 1;
+      if (currentMallIdx >= sortedMalls.length) currentMallIdx = 0;
+      activeTargetApp = sortedMalls[currentMallIdx].primaryApp;
+      renderView();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      document.getElementById('meta-theme-color').setAttribute('content', isDark ? '#0D0E12' : '#FAF8FE');
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      acquireLiveGPS();
+    });
+  </script>
+</body>
+</html>
