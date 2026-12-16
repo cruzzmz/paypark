@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ParkGrid MY — Geometric GPS Municipal Triangulation</title>
+  <title>ParkGrid MY — Hybrid 3-Tier Municipal Parking</title>
   
   <!-- PWA Meta Tags -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -13,11 +13,11 @@
   <meta name="theme-color" content="#0D0E12" id="meta-theme-color">
   <link rel="manifest" href="./manifest.json">
   
-  <!-- Favicon & Touch Icon -->
+  <!-- Vector Favicon & App Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%234E5E8B'/%3E%3Cpath d='M192 128h80c53 0 96 36 96 88s-43 88-96 88h-48v80h-32V128zm32 144h48c35 0 64-21 64-56s-29-56-64-56h-48v112z' fill='%23F9F8FF'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%234E5E8B'/%3E%3Cpath d='M192 128h80c53 0 96 36 96 88s-43 88-96 88h-48v80h-32V128zm32 144h48c35 0 64-21 64-56s-29-56-64-56h-48v112z' fill='%23F9F8FF'/%3E%3C/svg%3E">
 
-  <!-- Tailwind CSS & M3 Design Tokens -->
+  <!-- Tailwind CSS & M3 Tokens -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     globalThis.tailwind = globalThis.tailwind || {};
@@ -37,6 +37,7 @@
             'light-primary-container': '#B0C0F4',
             'light-on-primary-container': '#2B3B66',
             'light-secondary': '#595E72',
+            'light-on-secondary': '#F9F8FF',
             'light-secondary-container': '#DDE2F9',
             'light-on-secondary-container': '#4C5164',
             'light-background': '#FAF8FE',
@@ -54,6 +55,7 @@
             'dark-primary-container': '#465174',
             'dark-on-primary-container': '#DCE2FF',
             'dark-secondary': '#C1C6DD',
+            'dark-on-secondary': '#3A4052',
             'dark-secondary-container': '#353B4D',
             'dark-on-secondary-container': '#B9BED5',
             'dark-background': '#0D0E12',
@@ -98,7 +100,7 @@
 <body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
   <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface flex flex-col relative shadow-2xl">
 
-    <!-- Top App Bar with Real-Time Council Logo -->
+    <!-- Top App Bar with Official Council Emblem -->
     <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
       <div class="flex items-center gap-gutter-sm">
         <div class="w-9 h-9 rounded-full bg-white dark:bg-dark-surface-container flex items-center justify-center p-1 border border-light-outline-variant/40 dark:border-dark-outline-variant/40 shadow-xs overflow-hidden shrink-0">
@@ -130,7 +132,7 @@
     <!-- Main Content Area -->
     <main class="flex-1 flex flex-col gap-gutter-md px-gutter-lg pb-24 pt-gutter-md">
 
-      <!-- M3 3-Way Segmented Switcher: Street vs Mall vs My Spot -->
+      <!-- M3 3-Way Segmented Switcher -->
       <section aria-label="Parking rate mode">
         <div role="tablist" class="grid grid-cols-3 border border-light-outline/40 dark:border-dark-outline/40 rounded-full overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-0.5 shadow-xs">
           <button role="tab" id="tab-street" aria-selected="true" onclick="selectRateTab('street')" class="rate-tab py-1.5 px-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container transition font-label text-[11px] font-semibold flex items-center justify-center gap-1">
@@ -149,13 +151,13 @@
         </div>
       </section>
 
-      <!-- GPS Coordinate Telemetry Bar -->
+      <!-- GPS Coordinate & Triangulation Badge Bar -->
       <div class="flex items-center justify-between text-[11px] font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-1.5 rounded-lg border border-light-outline-variant/20 dark:border-dark-outline-variant/20">
         <span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs text-light-primary dark:text-dark-primary">pin_drop</span><span id="coords-text">3.1488° N, 101.7133° E</span></span>
-        <span id="triangulation-badge" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">PIP Polygon</span>
+        <span id="triangulation-badge" class="text-[10px] px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold border border-blue-500/20">Tier 1 GIS</span>
       </div>
 
-      <!-- Hero Telemetry Ring Card with Official Emblem -->
+      <!-- Hero Telemetry Ring Card with Council Logo -->
       <section class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-2xl p-gutter-lg flex flex-col items-center gap-gutter-md border border-light-outline-variant/30 dark:border-dark-outline-variant/30 shadow-sm relative overflow-hidden">
         
         <div class="w-full flex items-start justify-between gap-gutter-sm">
@@ -210,7 +212,7 @@
         </div>
       </section>
 
-      <!-- Alert Banner / Live Feedback -->
+      <!-- Alert Banner -->
       <div id="alert-banner" class="bg-warning-container text-on-warning-container rounded-xl px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm shadow-xs transition-all">
         <div class="flex items-center gap-gutter-sm min-w-0">
           <span id="alert-icon" class="material-symbols-outlined text-lg shrink-0">touch_app</span>
@@ -230,7 +232,7 @@
           <span id="slider-time-label" class="font-mono text-xs text-light-primary dark:text-dark-primary font-bold">2h 00m (120 min)</span>
         </div>
 
-        <!-- Duration Quick-Select Chips (Auto-tags car & launches app) -->
+        <!-- Duration Quick-Select Chips -->
         <div class="grid grid-cols-4 gap-1.5">
           <button type="button" onclick="chooseDuration(30)" class="duration-chip py-2 rounded-lg border border-light-outline/30 dark:border-dark-outline/30 font-mono text-xs font-semibold hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition active:scale-95">
             30m
@@ -395,7 +397,7 @@
       </a>
     </nav>
 
-    <!-- iOS Add to Home Screen Modal -->
+    <!-- iOS Add to Home Screen Instructions Modal -->
     <div id="ios-install-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
       <div class="bg-light-surface dark:bg-dark-surface-container rounded-2xl w-full max-w-sm p-5 border border-light-outline-variant/30 dark:border-dark-outline-variant/30 shadow-2xl space-y-4">
         <div class="flex items-center justify-between">
@@ -486,7 +488,7 @@
     };
 
     // =========================================================================
-    // 2. MUNICIPAL DATABASE WITH RAY-CASTING POLYGONS & OFFICIAL LOGOS
+    // 2. MUNICIPAL DATABASE WITH OFFICIAL COUNCIL LOGOS & RAY-CASTING POLYGONS
     // =========================================================================
     const municipalData = [
       {
@@ -497,7 +499,6 @@
         primaryApp: PARKING_APPS.flexiparking,
         apps: [PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
         center: [3.1488, 101.7133],
-        // Commercial Core / Golden Triangle polygon [lng, lat]
         polygon: [[101.670, 3.175], [101.735, 3.175], [101.745, 3.120], [101.670, 3.115]],
         calcFee: (m) => m <= 60 ? 1.50 : (m <= 120 ? 4.00 : 4.00 + Math.ceil((m - 120)/60) * 2.50)
       },
@@ -531,7 +532,6 @@
         primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
         center: [3.1073, 101.6067],
-        // Precise Petaling Jaya boundaries (West of KL, North of Subang Jaya, East of Shah Alam)
         polygon: [[101.575, 3.185], [101.660, 3.170], [101.660, 3.075], [101.580, 3.075]],
         calcFee: (m) => Math.ceil(m / 60) * 0.60
       },
@@ -720,7 +720,7 @@
     ];
 
     // =========================================================================
-    // 3. ORIGINAL GEOMETRIC TRIANGULATION ENGINE (POINT-IN-POLYGON + HAVERSINE)
+    // 3. HYBRID 3-TIER TRIANGULATION ARCHITECTURE
     // =========================================================================
     let currentMode = 'street';
     let userLat = 3.1488;
@@ -745,7 +745,7 @@
       return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
     }
 
-    // Original Ray-Casting Algorithm (Jordan Curve Theorem)
+    // Ray-Casting Algorithm (Jordan Curve Theorem)
     function isPointInPolygon(point, vs) {
       const x = point[0], y = point[1]; // x = lng, y = lat
       let inside = false;
@@ -758,21 +758,36 @@
       return inside;
     }
 
-    // Original Two-Stage Triangulation
-    function triangulateMunicipal(lat, lng) {
-      // Stage 1: Exact Point-in-Polygon check
+    // TIER 2: DBKL Zone Multi-Centroid Radial Classifier
+    function classifyDbklZone(lat, lng) {
+      const dKLCC = getDistance(lat, lng, 3.1579, 101.7118);
+      const dBangsar = getDistance(lat, lng, 3.1288, 101.6713);
+      const dMontKiara = getDistance(lat, lng, 3.1670, 101.6520);
+
+      // Zone A: Central Business District & Prime Commercial strips
+      if (dKLCC <= 4.5 || dBangsar <= 2.0 || dMontKiara <= 2.0) {
+        return municipalData.find(c => c.code === "DBKL - Zone A");
+      }
+      // Zone B: High-Density Suburban belts
+      if (dKLCC <= 9.0) {
+        return municipalData.find(c => c.code === "DBKL - Zone B");
+      }
+      // Zone C: Outer Areas
+      return municipalData.find(c => c.code === "DBKL - Zone C");
+    }
+
+    // TIER 3: Client-Side Geometric Fallback (PIP + Haversine Core)
+    function clientSideGeometricFallback(lat, lng) {
+      // 1. Ray-Casting Polygon Check
       for (let m of municipalData) {
         if (m.polygon && isPointInPolygon([lng, lat], m.polygon)) {
-          const badge = document.getElementById("triangulation-badge");
-          if (badge) badge.textContent = "PIP Polygon";
-          return m;
+          return { council: m, source: "Tier 3 PIP" };
         }
       }
 
-      // Stage 2: Fallback to Nearest Centroid Distance
+      // 2. Nearest Centroid Distance
       let closest = municipalData[0];
       let minDistance = Infinity;
-
       for (let m of municipalData) {
         const dist = getDistance(lat, lng, m.center[0], m.center[1]);
         if (dist < minDistance) {
@@ -780,10 +795,90 @@
           closest = m;
         }
       }
+      return { council: closest, source: `Tier 3 Centroid (${minDistance.toFixed(1)}km)` };
+    }
 
-      const badge = document.getElementById("triangulation-badge");
-      if (badge) badge.textContent = `Proximity ${minDistance.toFixed(1)}km`;
-      return closest;
+    // TIER 1 + 2 + 3 MASTER TRIANGULATION ENGINE
+    async function executeHybrid3TierTriangulation(lat, lng) {
+      let matchedCouncil = null;
+      let matchedSource = "Tier 1 OSM GIS";
+
+      // --- TIER 1: REAL-TIME REVERSE GEOCODING ---
+      try {
+        let geoResult = null;
+        
+        // 1. Primary: OpenStreetMap Nominatim
+        const osmPromise = fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&zoom=14&addressdetails=1`, {
+          headers: { 'Accept-Language': 'en' }
+        }).then(r => r.ok ? r.json() : null).catch(() => null);
+
+        // 2. Secondary Fast Failover: BigDataCloud Client Reverse Geocode
+        const bdcPromise = fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`)
+          .then(r => r.ok ? r.json() : null).catch(() => null);
+
+        geoResult = await Promise.race([osmPromise, bdcPromise]);
+        if (!geoResult && osmPromise) geoResult = await osmPromise;
+
+        if (geoResult) {
+          const addr = geoResult.address || {};
+          const localityInfo = geoResult.localityInfo?.administrative || [];
+          const bdcAdminNames = localityInfo.map(a => a.name).join(" ");
+          
+          // Flatten text payload for inspection
+          const textPayload = [
+            addr.city, addr.municipality, addr.county, addr.town, addr.suburb, 
+            addr.district, addr.state_district, geoResult.locality, bdcAdminNames
+          ].filter(Boolean).join(" ").toLowerCase();
+
+          // STRICT SPECIFICITY ORDER: Check specific councils FIRST before generic "Kuala Lumpur"
+          if (textPayload.includes("petaling jaya") || textPayload.includes("mbpj") || textPayload.includes("damansara") || textPayload.includes("ss2") || textPayload.includes("kelana jaya")) {
+            matchedCouncil = municipalData.find(c => c.code === "MBPJ");
+          } else if (textPayload.includes("subang jaya") || textPayload.includes("mbsj") || textPayload.includes("usj") || textPayload.includes("puchong") || textPayload.includes("kinrara") || textPayload.includes("seri kembangan")) {
+            matchedCouncil = municipalData.find(c => c.code === "MBSJ");
+          } else if (textPayload.includes("shah alam") || textPayload.includes("mbsa") || textPayload.includes("setia alam") || textPayload.includes("kota kemuning")) {
+            matchedCouncil = municipalData.find(c => c.code === "MBSA");
+          } else if (textPayload.includes("klang") || textPayload.includes("mbdk") || textPayload.includes("port klang") || textPayload.includes("bukit tinggi")) {
+            matchedCouncil = municipalData.find(c => c.code === "MBDK");
+          } else if (textPayload.includes("ampang jaya") || textPayload.includes("mpaj") || textPayload.includes("pandan")) {
+            matchedCouncil = municipalData.find(c => c.code === "MPAJ");
+          } else if (textPayload.includes("selayang") || textPayload.includes("mps") || textPayload.includes("gombak") || textPayload.includes("batu caves") || textPayload.includes("rawang")) {
+            matchedCouncil = municipalData.find(c => c.code === "MPS");
+          } else if (textPayload.includes("kajang") || textPayload.includes("mpkj") || textPayload.includes("bangi") || textPayload.includes("semenyih") || textPayload.includes("balakong")) {
+            matchedCouncil = municipalData.find(c => c.code === "MPKj");
+          } else if (textPayload.includes("sepang") || textPayload.includes("cyberjaya") || textPayload.includes("mpsp") || textPayload.includes("dengkil") || textPayload.includes("salak tinggi")) {
+            matchedCouncil = municipalData.find(c => c.code === "MPSp");
+          } else if (textPayload.includes("kuala langat") || textPayload.includes("banting") || textPayload.includes("mpkl")) {
+            matchedCouncil = municipalData.find(c => c.code === "MPKL");
+          } else if (textPayload.includes("kuala selangor") || textPayload.includes("mpks") || textPayload.includes("ijok")) {
+            matchedCouncil = municipalData.find(c => c.code === "MPKS");
+          } else if (textPayload.includes("hulu selangor") || textPayload.includes("mphs") || textPayload.includes("kuala kubu")) {
+            matchedCouncil = municipalData.find(c => c.code === "MPHS");
+          } else if (textPayload.includes("sabak bernam") || textPayload.includes("mdsb") || textPayload.includes("sekinchan")) {
+            matchedCouncil = municipalData.find(c => c.code === "MDSB");
+          } else if (textPayload.includes("penang") || textPayload.includes("pulau pinang") || textPayload.includes("george town") || textPayload.includes("mbpp")) {
+            matchedCouncil = municipalData.find(c => c.code === "MBPP");
+          } else if (textPayload.includes("seberang perai") || textPayload.includes("butterworth") || textPayload.includes("mbsp")) {
+            matchedCouncil = municipalData.find(c => c.code === "MBSP");
+          } else if (textPayload.includes("johor bahru") || textPayload.includes("mbjb")) {
+            matchedCouncil = municipalData.find(c => c.code === "MBJB");
+          } else if (textPayload.includes("kuala lumpur") || textPayload.includes("dbkl")) {
+            // --- TIER 2: DBKL CLASSIFICATION ---
+            matchedCouncil = classifyDbklZone(lat, lng);
+            matchedSource = "Tier 2 DBKL Radial";
+          }
+        }
+      } catch (err) {
+        console.warn("Tier 1 Reverse Geocoding notice:", err);
+      }
+
+      // --- TIER 3: CLIENT-SIDE GEOMETRIC FALLBACK ---
+      if (!matchedCouncil) {
+        const fallback = clientSideGeometricFallback(lat, lng);
+        matchedCouncil = fallback.council;
+        matchedSource = fallback.source;
+      }
+
+      return { council: matchedCouncil, source: matchedSource };
     }
 
     function acquireLiveGPS() {
@@ -801,6 +896,7 @@
         (pos) => {
           userLat = pos.coords.latitude;
           userLng = pos.coords.longitude;
+          const acc = pos.coords.accuracy || 15;
           document.getElementById("coords-text").textContent = `${userLat.toFixed(4)}° N, ${userLng.toFixed(4)}° E`;
           label.textContent = "LIVE";
           dot.className = "w-2 h-2 rounded-full bg-success animate-pulse";
@@ -815,9 +911,13 @@
       );
     }
 
-    function runTriangulation() {
-      // Runs entirely on-device via Ray-Casting & Haversine formula
-      currentMuni = triangulateMunicipal(userLat, userLng);
+    async function runTriangulation() {
+      const result = await executeHybrid3TierTriangulation(userLat, userLng);
+      currentMuni = result.council;
+
+      const badge = document.getElementById("triangulation-badge");
+      if (badge) badge.textContent = result.source;
+
       document.getElementById("header-council-sub").textContent = currentMuni.code;
 
       sortedMalls = carparks.map(cp => ({
@@ -962,7 +1062,6 @@
         }
       }
 
-      // If no candidate apps found, redirect to respective store
       if (!appOpened) {
         const fallbackApp = entity.primaryApp || candidateApps[0];
         
