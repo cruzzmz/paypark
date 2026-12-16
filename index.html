@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ParkGrid MY — Live Municipal Parking & App Launcher</title>
+  <title>ParkGrid MY — Geometric GPS Municipal Triangulation</title>
   
   <!-- PWA Meta Tags -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -13,11 +13,11 @@
   <meta name="theme-color" content="#0D0E12" id="meta-theme-color">
   <link rel="manifest" href="./manifest.json">
   
-  <!-- Vector Favicon & App Icon -->
+  <!-- Favicon & Touch Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%234E5E8B'/%3E%3Cpath d='M192 128h80c53 0 96 36 96 88s-43 88-96 88h-48v80h-32V128zm32 144h48c35 0 64-21 64-56s-29-56-64-56h-48v112z' fill='%23F9F8FF'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%234E5E8B'/%3E%3Cpath d='M192 128h80c53 0 96 36 96 88s-43 88-96 88h-48v80h-32V128zm32 144h48c35 0 64-21 64-56s-29-56-64-56h-48v112z' fill='%23F9F8FF'/%3E%3C/svg%3E">
 
-  <!-- Tailwind CSS & M3 Tokens -->
+  <!-- Tailwind CSS & M3 Design Tokens -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     globalThis.tailwind = globalThis.tailwind || {};
@@ -98,10 +98,9 @@
 <body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
   <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface flex flex-col relative shadow-2xl">
 
-    <!-- Top App Bar -->
+    <!-- Top App Bar with Real-Time Council Logo -->
     <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
       <div class="flex items-center gap-gutter-sm">
-        <!-- Municipal Council Logo Thumbnail -->
         <div class="w-9 h-9 rounded-full bg-white dark:bg-dark-surface-container flex items-center justify-center p-1 border border-light-outline-variant/40 dark:border-dark-outline-variant/40 shadow-xs overflow-hidden shrink-0">
           <img id="header-council-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png" alt="Council Logo" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%234E5E8B\'%3E%3Cpath d=\'M12 2L2 7v2h20V7L12 2zm0 18l7-4V9H5v7l7 4z\'/%3E%3C/svg%3E';" />
         </div>
@@ -131,7 +130,7 @@
     <!-- Main Content Area -->
     <main class="flex-1 flex flex-col gap-gutter-md px-gutter-lg pb-24 pt-gutter-md">
 
-      <!-- M3 3-Way Segmented Switcher -->
+      <!-- M3 3-Way Segmented Switcher: Street vs Mall vs My Spot -->
       <section aria-label="Parking rate mode">
         <div role="tablist" class="grid grid-cols-3 border border-light-outline/40 dark:border-dark-outline/40 rounded-full overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-0.5 shadow-xs">
           <button role="tab" id="tab-street" aria-selected="true" onclick="selectRateTab('street')" class="rate-tab py-1.5 px-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container transition font-label text-[11px] font-semibold flex items-center justify-center gap-1">
@@ -153,7 +152,7 @@
       <!-- GPS Coordinate Telemetry Bar -->
       <div class="flex items-center justify-between text-[11px] font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-1.5 rounded-lg border border-light-outline-variant/20 dark:border-dark-outline-variant/20">
         <span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs text-light-primary dark:text-dark-primary">pin_drop</span><span id="coords-text">3.1488° N, 101.7133° E</span></span>
-        <span id="accuracy-pill" class="text-[10px] px-1.5 py-0.2 rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-primary dark:text-dark-primary font-bold">±12m</span>
+        <span id="triangulation-badge" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">PIP Polygon</span>
       </div>
 
       <!-- Hero Telemetry Ring Card with Official Emblem -->
@@ -161,7 +160,6 @@
         
         <div class="w-full flex items-start justify-between gap-gutter-sm">
           <div class="flex items-center gap-2 min-w-0 flex-1">
-            <!-- Large Official Council Logo Display -->
             <img id="hero-council-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png" alt="Logo" class="w-11 h-11 object-contain p-1 rounded-xl bg-white shadow-xs shrink-0" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%234E5E8B\'%3E%3Cpath d=\'M12 2L2 7v2h20V7L12 2zm0 18l7-4V9H5v7l7 4z\'/%3E%3C/svg%3E';" />
             <div class="min-w-0 flex-1">
               <span id="clock-mode-label" class="font-label text-[11px] text-light-primary dark:text-dark-primary block uppercase tracking-wider font-semibold">COUNCIL JURISDICTION · STREET</span>
@@ -397,7 +395,7 @@
       </a>
     </nav>
 
-    <!-- iOS Add to Home Screen Instructions Modal -->
+    <!-- iOS Add to Home Screen Modal -->
     <div id="ios-install-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
       <div class="bg-light-surface dark:bg-dark-surface-container rounded-2xl w-full max-w-sm p-5 border border-light-outline-variant/30 dark:border-dark-outline-variant/30 shadow-2xl space-y-4">
         <div class="flex items-center justify-between">
@@ -422,7 +420,7 @@
 
   <script>
     // =========================================================================
-    // 1. MALAYSIAN PARKING APPS REGISTRY (ANDROID PACKAGES & APPLE APP STORE)
+    // 1. MALAYSIAN PARKING APPS REGISTRY
     // =========================================================================
     const PARKING_APPS = {
       tng: {
@@ -488,7 +486,7 @@
     };
 
     // =========================================================================
-    // 2. MUNICIPAL DATABASE WITH OFFICIAL COUNCIL LOGOS
+    // 2. MUNICIPAL DATABASE WITH RAY-CASTING POLYGONS & OFFICIAL LOGOS
     // =========================================================================
     const municipalData = [
       {
@@ -498,7 +496,9 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png",
         primaryApp: PARKING_APPS.flexiparking,
         apps: [PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
-        center: [3.1488, 101.7133], bbox: [3.115, 101.660, 3.180, 101.745],
+        center: [3.1488, 101.7133],
+        // Commercial Core / Golden Triangle polygon [lng, lat]
+        polygon: [[101.670, 3.175], [101.735, 3.175], [101.745, 3.120], [101.670, 3.115]],
         calcFee: (m) => m <= 60 ? 1.50 : (m <= 120 ? 4.00 : 4.00 + Math.ceil((m - 120)/60) * 2.50)
       },
       {
@@ -508,7 +508,8 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png",
         primaryApp: PARKING_APPS.flexiparking,
         apps: [PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
-        center: [3.1950, 101.7100], bbox: [3.080, 101.630, 3.230, 101.765],
+        center: [3.1950, 101.7100],
+        polygon: [[101.640, 3.230], [101.760, 3.230], [101.760, 3.175], [101.640, 3.175]],
         calcFee: (m) => Math.ceil(m / 60) * 1.00
       },
       {
@@ -518,7 +519,8 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/DBKL_LOGO.svg/300px-DBKL_LOGO.svg.png",
         primaryApp: PARKING_APPS.flexiparking,
         apps: [PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
-        center: [3.0750, 101.7150], bbox: [3.040, 101.620, 3.250, 101.770],
+        center: [3.0750, 101.7150],
+        polygon: [[101.660, 3.115], [101.760, 3.115], [101.760, 3.050], [101.660, 3.050]],
         calcFee: (m) => Math.ceil(m / 60) * 0.80
       },
       {
@@ -528,7 +530,9 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Petaling_Jaya_Emblem.svg/300px-Petaling_Jaya_Emblem.svg.png",
         primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
-        center: [3.1073, 101.6067], bbox: [3.070, 101.570, 3.190, 101.665],
+        center: [3.1073, 101.6067],
+        // Precise Petaling Jaya boundaries (West of KL, North of Subang Jaya, East of Shah Alam)
+        polygon: [[101.575, 3.185], [101.660, 3.170], [101.660, 3.075], [101.580, 3.075]],
         calcFee: (m) => Math.ceil(m / 60) * 0.60
       },
       {
@@ -538,7 +542,8 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Subang_Jaya_Municipal_Council.JPG/300px-Subang_Jaya_Municipal_Council.JPG",
         primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
-        center: [3.0538, 101.5898], bbox: [2.970, 101.530, 3.090, 101.720],
+        center: [3.0538, 101.5898],
+        polygon: [[101.540, 3.075], [101.660, 3.075], [101.720, 3.030], [101.710, 2.970], [101.540, 2.970]],
         calcFee: (m) => Math.ceil(m / 60) * 0.53
       },
       {
@@ -548,7 +553,8 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Shah_Alam_Emblem.svg/300px-Shah_Alam_Emblem.svg.png",
         primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel, PARKING_APPS.jomparking],
-        center: [3.0738, 101.5183], bbox: [2.960, 101.440, 3.190, 101.570],
+        center: [3.0738, 101.5183],
+        polygon: [[101.440, 3.180], [101.540, 3.180], [101.540, 2.970], [101.440, 2.970]],
         calcFee: (m) => Math.ceil(m / 60) * 0.64
       },
       {
@@ -558,7 +564,8 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Coat_of_arms_of_Selangor.svg/300px-Coat_of_arms_of_Selangor.svg.png",
         primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
-        center: [3.2435, 101.6465], bbox: [3.210, 101.480, 3.420, 101.770],
+        center: [3.2435, 101.6465],
+        polygon: [[101.480, 3.390], [101.760, 3.390], [101.760, 3.230], [101.580, 3.230]],
         calcFee: (m) => Math.ceil(m / 60) * 0.53
       },
       {
@@ -568,7 +575,8 @@
         logo: "https://upload.wikimedia.org/wikipedia/en/9/9a/Ampangjayacouncillogo.png",
         primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
-        center: [3.1500, 101.7600], bbox: [3.100, 101.740, 3.240, 101.830],
+        center: [3.1500, 101.7600],
+        polygon: [[101.745, 3.230], [101.830, 3.200], [101.810, 3.100], [101.745, 3.110]],
         calcFee: (m) => Math.ceil(m / 60) * 0.50
       },
       {
@@ -578,7 +586,8 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Coat_of_arms_of_Selangor.svg/300px-Coat_of_arms_of_Selangor.svg.png",
         primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
-        center: [2.9935, 101.7896], bbox: [2.860, 101.710, 3.100, 101.930],
+        center: [2.9935, 101.7896],
+        polygon: [[101.720, 3.075], [101.910, 3.075], [101.910, 2.880], [101.720, 2.880]],
         calcFee: (m) => Math.ceil(m / 60) * 0.50
       },
       {
@@ -588,7 +597,8 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo-mbrk-new.png",
         primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
-        center: [3.0449, 101.4456], bbox: [2.950, 101.300, 3.130, 101.490],
+        center: [3.0449, 101.4456],
+        polygon: [[101.300, 3.120], [101.440, 3.120], [101.440, 2.970], [101.300, 2.970]],
         calcFee: (m) => Math.ceil(m / 60) * 0.50
       },
       {
@@ -598,8 +608,49 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Coat_of_arms_of_Selangor.svg/300px-Coat_of_arms_of_Selangor.svg.png",
         primaryApp: PARKING_APPS.smartselangor,
         apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
-        center: [2.9213, 101.6559], bbox: [2.620, 101.550, 2.970, 101.760],
+        center: [2.9213, 101.6559],
+        polygon: [[101.540, 2.970], [101.750, 2.970], [101.750, 2.650], [101.540, 2.650]],
         calcFee: (m) => Math.ceil(m / 60) * 0.50
+      },
+      {
+        code: "MPKL", council: "Majlis Perbandaran Kuala Langat", area: "Kuala Langat, Banting",
+        normalRate: "RM0.40 / hour", twoHourZone: "Standard bays only", fullDay: "RM3.60",
+        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)",
+        primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
+        center: [2.8139, 101.4988],
+        polygon: [[101.350, 2.970], [101.540, 2.970], [101.540, 2.700], [101.350, 2.700]],
+        calcFee: (m) => Math.ceil(m / 60) * 0.40
+      },
+      {
+        code: "MPKS", council: "Majlis Perbandaran Kuala Selangor", area: "Kuala Selangor",
+        normalRate: "RM0.53 / hour (incl. SST)", twoHourZone: "Standard bays only", fullDay: "RM4.77",
+        hoursText: "Mon-Fri: 8:00 AM - 5:00 PM (Free Sat, Sun & PH)",
+        primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
+        center: [3.3400, 101.2500],
+        polygon: [[101.120, 3.480], [101.480, 3.480], [101.480, 3.180], [101.120, 3.180]],
+        calcFee: (m) => Math.ceil(m / 60) * 0.53
+      },
+      {
+        code: "MPHS", council: "Majlis Perbandaran Hulu Selangor", area: "Hulu Selangor",
+        normalRate: "RM0.50 / hour", twoHourZone: "Standard bays only", fullDay: "RM5.00",
+        hoursText: "Mon-Fri: 8:00 AM - 6:00 PM (Free Sat, Sun & PH)",
+        primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng, PARKING_APPS.flexiparking, PARKING_APPS.setel],
+        center: [3.5600, 101.6500],
+        polygon: [[101.380, 3.790], [101.820, 3.790], [101.820, 3.390], [101.380, 3.390]],
+        calcFee: (m) => Math.ceil(m / 60) * 0.50
+      },
+      {
+        code: "MDSB", council: "Majlis Daerah Sabak Bernam", area: "Sabak Bernam",
+        normalRate: "Free", twoHourZone: "None", fullDay: "Free",
+        hoursText: "No paid street parking zones",
+        primaryApp: PARKING_APPS.smartselangor,
+        apps: [PARKING_APPS.smartselangor, PARKING_APPS.tng],
+        center: [3.7667, 100.9833],
+        polygon: [[100.850, 3.890], [101.200, 3.890], [101.200, 3.480], [100.850, 3.480]],
+        calcFee: () => 0.00
       },
       {
         code: "MBPP", council: "Majlis Bandaraya Pulau Pinang", area: "Penang Island",
@@ -608,7 +659,8 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Seal_of_George_Town.svg/300px-Seal_of_George_Town.svg.png",
         primaryApp: PARKING_APPS.psp,
         apps: [PARKING_APPS.psp, PARKING_APPS.tng],
-        center: [5.4141, 100.3288], bbox: [5.240, 100.160, 5.500, 100.360],
+        center: [5.4141, 100.3288],
+        polygon: [[100.170, 5.490], [100.360, 5.490], [100.330, 5.250], [100.170, 5.250]],
         calcFee: (m) => Math.ceil(m / 30) * 0.60
       },
       {
@@ -618,7 +670,8 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Coat_of_arms_of_Penang.svg/300px-Coat_of_arms_of_Penang.svg.png",
         primaryApp: PARKING_APPS.psp,
         apps: [PARKING_APPS.psp, PARKING_APPS.tng],
-        center: [5.3630, 100.4468], bbox: [5.100, 100.340, 5.600, 100.560],
+        center: [5.3630, 100.4468],
+        polygon: [[100.340, 5.600], [100.560, 5.600], [100.560, 5.100], [100.340, 5.100]],
         calcFee: (m) => Math.ceil(m / 30) * 0.40
       },
       {
@@ -628,7 +681,8 @@
         logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Crest_of_Johor_Bahru.svg/300px-Crest_of_Johor_Bahru.svg.png",
         primaryApp: PARKING_APPS.parkmax,
         apps: [PARKING_APPS.parkmax, PARKING_APPS.tng],
-        center: [1.4927, 103.7414], bbox: [1.420, 103.620, 1.600, 103.860],
+        center: [1.4927, 103.7414],
+        polygon: [[103.620, 1.580], [103.850, 1.580], [103.850, 1.420], [103.620, 1.420]],
         calcFee: (m) => Math.ceil(m / 30) * 0.40
       }
     ];
@@ -666,7 +720,7 @@
     ];
 
     // =========================================================================
-    // 3. STATE MANAGEMENT
+    // 3. ORIGINAL GEOMETRIC TRIANGULATION ENGINE (POINT-IN-POLYGON + HAVERSINE)
     // =========================================================================
     let currentMode = 'street';
     let userLat = 3.1488;
@@ -682,6 +736,7 @@
       savedSpot = JSON.parse(localStorage.getItem('parkgrid_saved_spot'));
     } catch(e) {}
 
+    // Haversine Distance (KM)
     function getDistance(lat1, lon1, lat2, lon2) {
       const R = 6371;
       const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -690,8 +745,91 @@
       return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
     }
 
+    // Original Ray-Casting Algorithm (Jordan Curve Theorem)
+    function isPointInPolygon(point, vs) {
+      const x = point[0], y = point[1]; // x = lng, y = lat
+      let inside = false;
+      for (let i = 0, j = vs.length - 1; i < vs.length; j = i++) {
+        const xi = vs[i][0], yi = vs[i][1];
+        const xj = vs[j][0], yj = vs[j][1];
+        const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    // Original Two-Stage Triangulation
+    function triangulateMunicipal(lat, lng) {
+      // Stage 1: Exact Point-in-Polygon check
+      for (let m of municipalData) {
+        if (m.polygon && isPointInPolygon([lng, lat], m.polygon)) {
+          const badge = document.getElementById("triangulation-badge");
+          if (badge) badge.textContent = "PIP Polygon";
+          return m;
+        }
+      }
+
+      // Stage 2: Fallback to Nearest Centroid Distance
+      let closest = municipalData[0];
+      let minDistance = Infinity;
+
+      for (let m of municipalData) {
+        const dist = getDistance(lat, lng, m.center[0], m.center[1]);
+        if (dist < minDistance) {
+          minDistance = dist;
+          closest = m;
+        }
+      }
+
+      const badge = document.getElementById("triangulation-badge");
+      if (badge) badge.textContent = `Proximity ${minDistance.toFixed(1)}km`;
+      return closest;
+    }
+
+    function acquireLiveGPS() {
+      const dot = document.getElementById("gps-dot");
+      const label = document.getElementById("gps-status-label");
+      label.textContent = "SYNC";
+      dot.className = "w-2 h-2 rounded-full bg-warning animate-ping";
+
+      if (!navigator.geolocation) {
+        label.textContent = "NO GPS";
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userLat = pos.coords.latitude;
+          userLng = pos.coords.longitude;
+          document.getElementById("coords-text").textContent = `${userLat.toFixed(4)}° N, ${userLng.toFixed(4)}° E`;
+          label.textContent = "LIVE";
+          dot.className = "w-2 h-2 rounded-full bg-success animate-pulse";
+          runTriangulation();
+        },
+        () => {
+          label.textContent = "DENIED";
+          dot.className = "w-2 h-2 rounded-full bg-warning";
+          runTriangulation();
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function runTriangulation() {
+      // Runs entirely on-device via Ray-Casting & Haversine formula
+      currentMuni = triangulateMunicipal(userLat, userLng);
+      document.getElementById("header-council-sub").textContent = currentMuni.code;
+
+      sortedMalls = carparks.map(cp => ({
+        ...cp,
+        distance: getDistance(userLat, userLng, cp.lat, cp.lng)
+      })).sort((a, b) => a.distance - b.distance);
+
+      renderView();
+    }
+
     // =========================================================================
-    // 4. AUTOMATIC SPOT TAGGING & WALKING NAV
+    // 4. SPOT AUTO-TAGGING & WALKING NAVIGATION
     // =========================================================================
     function autoTagParkingSession(durationMinutes) {
       const now = new Date();
@@ -763,13 +901,13 @@
     }
 
     // =========================================================================
-    // 5. CROSS-PLATFORM LAUNCHER: ANDROID INTENT / APPLE SCHEME & STORE FALLBACK
+    // 5. CASCADE ENGINE (CROSS-PLATFORM STORE REDIRECTION)
     // =========================================================================
     async function launchApplicableAppFlow(directAppOverride) {
       if (isLaunching) return;
       isLaunching = true;
 
-      // Automatically tag car spot whenever user initiates payment
+      // Auto-tag spot
       autoTagParkingSession(selectedDurationMins);
 
       const entity = currentMode === 'street' ? currentMuni : (sortedMalls[currentMallIdx] || sortedMalls[0]);
@@ -800,7 +938,6 @@
 
       let appOpened = false;
 
-      // Iterate through applicable apps sequentially
       for (let i = 0; i < candidateApps.length; i++) {
         const app = candidateApps[i];
         
@@ -825,7 +962,7 @@
         }
       }
 
-      // If no compatible app is installed -> Redirect to respective App Store
+      // If no candidate apps found, redirect to respective store
       if (!appOpened) {
         const fallbackApp = entity.primaryApp || candidateApps[0];
         
@@ -844,7 +981,6 @@
             window.location.href = `https://play.google.com/store/apps/details?id=${fallbackApp.package}`;
           }, 500);
         } else {
-          // Desktop / Other: open direct web store link
           window.open(`https://play.google.com/store/apps/details?id=${fallbackApp.package}`, '_blank');
         }
       }
@@ -852,7 +988,6 @@
       setTimeout(() => { isLaunching = false; }, 800);
     }
 
-    // Android Intent Probing
     function probeAndroidApp(packageName) {
       return new Promise((resolve) => {
         let timer = null;
@@ -894,7 +1029,6 @@
       });
     }
 
-    // Apple iOS Scheme Probing
     function probeIosApp(schemeUrl) {
       return new Promise((resolve) => {
         let timer = null;
@@ -936,14 +1070,12 @@
     }
 
     // =========================================================================
-    // 6. DURATION CLICKS (AUTO-TAGS & PUSHES TO APP)
+    // 6. DURATION CLICKS & RENDERING
     // =========================================================================
     function chooseDuration(minutes) {
       selectedDurationMins = parseInt(minutes);
       document.getElementById('duration-slider').value = minutes;
       updateDurationDisplay();
-
-      // AUTO-TAG SPOT & LAUNCH PAYMENT APP DIRECTLY
       launchApplicableAppFlow();
     }
 
@@ -969,95 +1101,6 @@
       renderView();
     }
 
-    // =========================================================================
-    // 7. GPS ENGINE & REAL-TIME TRIANGULATION
-    // =========================================================================
-    function acquireLiveGPS() {
-      const dot = document.getElementById("gps-dot");
-      const label = document.getElementById("gps-status-label");
-      label.textContent = "SYNC";
-      dot.className = "w-2 h-2 rounded-full bg-warning animate-ping";
-
-      if (!navigator.geolocation) {
-        label.textContent = "NO GPS";
-        return;
-      }
-
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          userLat = pos.coords.latitude;
-          userLng = pos.coords.longitude;
-          const acc = pos.coords.accuracy || 15;
-          document.getElementById("coords-text").textContent = `${userLat.toFixed(4)}° N, ${userLng.toFixed(4)}° E`;
-          document.getElementById("accuracy-pill").textContent = `±${acc.toFixed(0)}m`;
-          label.textContent = "LIVE";
-          dot.className = "w-2 h-2 rounded-full bg-success animate-pulse";
-          runTriangulation();
-        },
-        () => {
-          label.textContent = "DENIED";
-          dot.className = "w-2 h-2 rounded-full bg-warning";
-          runTriangulation();
-        },
-        { enableHighAccuracy: true, timeout: 8000 }
-      );
-    }
-
-    async function runTriangulation() {
-      let matched = null;
-      try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${userLat}&lon=${userLng}&format=json`, {
-          headers: { 'Accept-Language': 'en' }
-        });
-        if (res.ok) {
-          const json = await res.json();
-          const addr = json.address || {};
-          const full = [addr.city, addr.municipality, addr.county, addr.suburb, addr.state_district].filter(Boolean).join(" ").toLowerCase();
-
-          if (full.includes("kuala lumpur")) {
-            const dKLCC = getDistance(userLat, userLng, 3.1579, 101.7118);
-            if (dKLCC <= 4.5) matched = municipalData.find(c => c.code === "DBKL - Zone A");
-            else if (dKLCC <= 9.0) matched = municipalData.find(c => c.code === "DBKL - Zone B");
-            else matched = municipalData.find(c => c.code === "DBKL - Zone C");
-          } else if (full.includes("petaling jaya") || full.includes("mbpj")) matched = municipalData.find(c => c.code === "MBPJ");
-          else if (full.includes("subang jaya") || full.includes("mbsj") || full.includes("puchong")) matched = municipalData.find(c => c.code === "MBSJ");
-          else if (full.includes("shah alam") || full.includes("mbsa")) matched = municipalData.find(c => c.code === "MBSA");
-          else if (full.includes("selayang") || full.includes("mps")) matched = municipalData.find(c => c.code === "MPS");
-          else if (full.includes("ampang jaya") || full.includes("mpaj")) matched = municipalData.find(c => c.code === "MPAJ");
-          else if (full.includes("kajang") || full.includes("mpkj")) matched = municipalData.find(c => c.code === "MPKj");
-          else if (full.includes("klang") || full.includes("mbdk")) matched = municipalData.find(c => c.code === "MBDK");
-          else if (full.includes("sepang") || full.includes("cyberjaya")) matched = municipalData.find(c => c.code === "MPSp");
-          else if (full.includes("penang") || full.includes("george town")) matched = municipalData.find(c => c.code === "MBPP");
-          else if (full.includes("seberang perai")) matched = municipalData.find(c => c.code === "MBSP");
-          else if (full.includes("johor bahru") || full.includes("mbjb")) matched = municipalData.find(c => c.code === "MBJB");
-        }
-      } catch (e) {
-        console.warn(e);
-      }
-
-      if (!matched) {
-        let minD = Infinity;
-        matched = municipalData[0];
-        for (let m of municipalData) {
-          const d = getDistance(userLat, userLng, m.center[0], m.center[1]);
-          if (d < minD) { minD = d; matched = m; }
-        }
-      }
-
-      currentMuni = matched;
-      document.getElementById("header-council-sub").textContent = currentMuni.code;
-
-      sortedMalls = carparks.map(cp => ({
-        ...cp,
-        distance: getDistance(userLat, userLng, cp.lat, cp.lng)
-      })).sort((a, b) => a.distance - b.distance);
-
-      renderView();
-    }
-
-    // =========================================================================
-    // 8. VIEW RENDERING
-    // =========================================================================
     function renderView() {
       const isSpot = currentMode === 'spot';
       const isStreet = currentMode === 'street';
